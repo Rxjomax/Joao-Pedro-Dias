@@ -1,0 +1,8 @@
+{
+  "name": "João Pedro Dias — Psicólogo Clínico (Recife | CRP 02/33312)",
+  "description": "Psicoterapia online e presencial em Recife com João Pedro Dias (CRP 02/33312, UFPE). Um espaço seguro e sigiloso para dar nome ao que você sente e construir novos caminhos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
