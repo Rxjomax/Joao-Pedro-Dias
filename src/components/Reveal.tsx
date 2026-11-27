@@ -5,9 +5,17 @@ interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
+  y?: number;
+  scale?: number;
 }
 
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  y = 26,
+  scale = 0.985,
+}: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
@@ -16,11 +24,11 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
+      initial={{ opacity: 0, y, scale }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.65,
+        duration: 0.78,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}

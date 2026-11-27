@@ -1,27 +1,58 @@
 import { ArrowUpRight, Star } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { REVIEW_ITEMS, SITE_CONFIG } from '../data/content';
 import { Reveal } from './Reveal';
 
-function MatteStars() {
+function MatteStars({ baseDelay = 0 }: { baseDelay?: number }) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div
       className="flex items-center gap-1"
       role="img"
       aria-label="Avaliação 5 de 5 estrelas"
     >
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          className="w-4 h-4 fill-[#B07D62] text-[#B07D62]"
-          aria-hidden="true"
-        />
-      ))}
+      {Array.from({ length: 5 }).map((_, i) =>
+        prefersReducedMotion ? (
+          <Star
+            key={i}
+            className="w-4 h-4 fill-[#B07D62] text-[#B07D62]"
+            aria-hidden="true"
+          />
+        ) : (
+          <motion.span
+            key={i}
+            initial={{ opacity: 0, scale: 0.55 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{
+              duration: 0.4,
+              delay: baseDelay + i * 0.06,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
+            <Star
+              className="w-4 h-4 fill-[#B07D62] text-[#B07D62]"
+              aria-hidden="true"
+            />
+          </motion.span>
+        )
+      )}
     </div>
   );
 }
 
 export function ReviewsSection() {
   const [featuredReview, ...secondaryReviews] = REVIEW_ITEMS;
+  const prefersReducedMotion = useReducedMotion();
+
+  const cardMotion = prefersReducedMotion
+    ? {}
+    : {
+        whileHover: { y: -4 },
+        whileTap: { scale: 0.99 },
+        transition: { duration: 0.24, ease: [0.16, 1, 0.3, 1] as const },
+      };
 
   return (
     <section
@@ -50,25 +81,34 @@ export function ReviewsSection() {
               </p>
             </div>
 
-            <a
+            <motion.a
               href={SITE_CONFIG.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#FFFFFF] border border-[#E6E2D8] text-sm font-medium text-[#1E2A24] hover:border-[#B07D62] transition-colors duration-200 whitespace-nowrap self-start lg:self-end"
+              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              transition={{ duration: 0.18 }}
+              className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#FFFFFF] border border-[#E6E2D8] text-sm font-medium text-[#1E2A24] hover:border-[#B07D62] hover:shadow-[0_8px_22px_rgba(30,42,36,0.06)] transition-all duration-200 whitespace-nowrap self-start lg:self-end"
             >
               <span>Ver avaliações no Google</span>
-              <ArrowUpRight className="w-4 h-4 text-[#8A5A40]" aria-hidden="true" />
-            </a>
+              <ArrowUpRight
+                className="w-4 h-4 text-[#8A5A40] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </motion.a>
           </div>
         </Reveal>
 
-        {/* Asymmetric Editorial Proof Layout */}
+        {/* Asymmetric Editorial Proof Layout with Sequential Star Blooms */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Featured Quote */}
           <Reveal className="lg:col-span-6">
-            <figure className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] p-7 sm:p-10 flex flex-col justify-between gap-8">
+            <motion.figure
+              {...cardMotion}
+              className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] hover:border-[#B07D62]/70 hover:shadow-[0_14px_36px_rgba(30,42,36,0.06)] p-7 sm:p-10 flex flex-col justify-between gap-8 transition-colors duration-300"
+            >
               <div>
-                <MatteStars />
+                <MatteStars baseDelay={0.08} />
                 <blockquote className="mt-7 font-serif text-[1.65rem] sm:text-[2.05rem] leading-[1.3] text-[#1E2A24] font-normal">
                   “{featuredReview.quote}”
                 </blockquote>
@@ -80,16 +120,19 @@ export function ReviewsSection() {
                 </span>
                 <span>{featuredReview.context}</span>
               </figcaption>
-            </figure>
+            </motion.figure>
           </Reveal>
 
           {/* Two Stacked Secondary Quotes */}
           <div className="lg:col-span-6 flex flex-col gap-5 lg:gap-6">
             {secondaryReviews.map((review, idx) => (
-              <Reveal key={review.id} delay={0.08 * (idx + 1)} className="flex-1">
-                <figure className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <Reveal key={review.id} delay={0.1 * (idx + 1)} className="flex-1">
+                <motion.figure
+                  {...cardMotion}
+                  className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] hover:border-[#B07D62]/70 hover:shadow-[0_14px_36px_rgba(30,42,36,0.06)] p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-300"
+                >
                   <div>
-                    <MatteStars />
+                    <MatteStars baseDelay={0.14 + idx * 0.1} />
                     <blockquote className="mt-5 font-serif text-[1.35rem] sm:text-[1.5rem] leading-[1.35] text-[#1E2A24] max-w-[44ch]">
                       “{review.quote}”
                     </blockquote>
@@ -99,7 +142,7 @@ export function ReviewsSection() {
                     <span className="font-medium text-[#1E2A24]">{review.label}</span>
                     <span>{review.context}</span>
                   </figcaption>
-                </figure>
+                </motion.figure>
               </Reveal>
             ))}
           </div>

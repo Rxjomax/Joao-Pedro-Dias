@@ -1,26 +1,44 @@
+import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { NAV_ITEMS, SITE_CONFIG, getWhatsAppUrl } from '../data/content';
 import { Reveal } from './Reveal';
 
 export function ClosingCtaAndFooter() {
+  const ctaRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
   const whatsappUrl = getWhatsAppUrl();
   const currentYear = new Date().getFullYear();
 
+  const { scrollYProgress } = useScroll({
+    target: ctaRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const outerArcY = useTransform(scrollYProgress, [0, 1], [-24, 24]);
+  const innerArcY = useTransform(scrollYProgress, [0, 1], [20, -20]);
+
   return (
     <>
-      {/* Emotional Closing CTA Card */}
-      <section aria-labelledby="cta-final-heading" className="pb-20 sm:pb-28 pt-6">
+      {/* Emotional Closing CTA Card with Scroll-Drifting Architectural Arcs */}
+      <section
+        ref={ctaRef}
+        aria-labelledby="cta-final-heading"
+        className="pb-20 sm:pb-28 pt-6"
+      >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <Reveal>
-            <div className="rounded-3xl bg-[#1E2A24] text-[#F7F5F0] px-7 py-14 sm:px-12 sm:py-20 lg:px-16 lg:py-24 relative overflow-hidden">
-              {/* Subtle Architectural Hairline Arc */}
-              <div
+          <Reveal scale={0.97}>
+            <div className="rounded-3xl bg-[#1E2A24] text-[#F7F5F0] px-7 py-14 sm:px-12 sm:py-20 lg:px-16 lg:py-24 relative overflow-hidden shadow-[0_22px_54px_rgba(30,42,36,0.16)]">
+              {/* Subtle Architectural Hairline Arcs responding to scroll */}
+              <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -top-24 w-80 h-80 rounded-full border border-[#F7F5F0]/10"
+                style={prefersReducedMotion ? undefined : { y: outerArcY }}
+                className="pointer-events-none absolute -right-24 -top-24 w-80 h-80 rounded-full border border-[#F7F5F0]/12"
               />
-              <div
+              <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full border border-[#D9A78B]/15"
+                style={prefersReducedMotion ? undefined : { y: innerArcY }}
+                className="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full border border-[#D9A78B]/20"
               />
 
               <div className="relative max-w-3xl">
@@ -44,15 +62,21 @@ export function ClosingCtaAndFooter() {
                 </p>
 
                 <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-5">
-                  <a
+                  <motion.a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 rounded-full bg-[#F7F5F0] text-[#1E2A24] text-[15px] font-medium hover:bg-[#EFECE4] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+                    transition={{ duration: 0.18 }}
+                    className="group inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 rounded-full bg-[#F7F5F0] text-[#1E2A24] text-[15px] font-medium hover:bg-[#EFECE4] transition-colors duration-200 whitespace-nowrap"
                   >
                     <span>Conversar pelo WhatsApp</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#8A5A40]" aria-hidden="true" />
-                  </a>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-[#8A5A40] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </motion.a>
 
                   <span className="text-sm text-[#F7F5F0]/75">
                     {SITE_CONFIG.phoneDisplay} · {SITE_CONFIG.crp}

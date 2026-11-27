@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FAQ_ITEMS, getWhatsAppUrl } from '../data/content';
+import { AnimatedDivider } from './AnimatedDivider';
 import { Reveal } from './Reveal';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const prefersReducedMotion = useReducedMotion();
   const whatsappUrl = getWhatsAppUrl(
     'Olá, João Pedro. Tenho uma dúvida sobre o funcionamento das sessões de psicoterapia.'
   );
@@ -17,9 +20,11 @@ export function FaqSection() {
     <section
       id="duvidas"
       aria-labelledby="duvidas-heading"
-      className="py-20 sm:py-28 border-t border-[#E6E2D8]"
+      className="py-20 sm:py-28 relative"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <AnimatedDivider className="mb-20 sm:mb-28 -mt-20 sm:-mt-28" />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
           {/* Sticky Left Editorial Intro */}
           <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
@@ -39,19 +44,23 @@ export function FaqSection() {
             </p>
 
             <div className="mt-7">
-              <a
+              <motion.a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[48px] text-[15px] font-medium text-[#1E2A24] hover:text-[#8A5A40] transition-colors whitespace-nowrap"
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                className="inline-flex items-center gap-2 min-h-[48px] text-[15px] font-medium text-[#1E2A24] hover:text-[#8A5A40] transition-colors whitespace-nowrap group"
               >
                 <span className="editorial-underline">Enviar uma pergunta no WhatsApp</span>
-                <ArrowUpRight className="w-4 h-4 text-[#8A5A40]" aria-hidden="true" />
-              </a>
+                <ArrowUpRight
+                  className="w-4 h-4 text-[#8A5A40] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </motion.a>
             </div>
           </Reveal>
 
-          {/* Hairline-Divided Accessible Accordion */}
+          {/* Fluid Animated Hairline Accordion */}
           <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6">
             <div className="border-t border-[#E6E2D8] divide-y divide-[#E6E2D8]">
               {FAQ_ITEMS.map((item) => {
@@ -70,33 +79,61 @@ export function FaqSection() {
                         onClick={() => toggleItem(item.id)}
                         className="w-full min-h-[64px] py-5 sm:py-6 flex items-center justify-between gap-5 text-left group cursor-pointer"
                       >
-                        <span className="font-serif text-[1.35rem] sm:text-[1.55rem] font-normal text-[#1E2A24] leading-[1.25] group-hover:text-[#8A5A40] transition-colors duration-200">
+                        <span
+                          className={`font-serif text-[1.35rem] sm:text-[1.55rem] font-normal leading-[1.25] transition-colors duration-200 ${
+                            isOpen
+                              ? 'text-[#8A5A40]'
+                              : 'text-[#1E2A24] group-hover:text-[#8A5A40]'
+                          }`}
+                        >
                           {item.question}
                         </span>
-                        <span
+                        <motion.span
                           aria-hidden="true"
-                          className={`w-9 h-9 rounded-full border border-[#E6E2D8] flex items-center justify-center shrink-0 text-[#1E2A24] transition-all duration-200 ${
+                          animate={prefersReducedMotion ? undefined : { rotate: isOpen ? 45 : 0 }}
+                          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                          className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-200 ${
                             isOpen
-                              ? 'bg-[#1E2A24] border-[#1E2A24] text-[#F7F5F0] rotate-45'
-                              : 'bg-[#FFFFFF] group-hover:border-[#B07D62]'
+                              ? 'bg-[#1E2A24] border-[#1E2A24] text-[#F7F5F0]'
+                              : 'bg-[#FFFFFF] border-[#E6E2D8] text-[#1E2A24] group-hover:border-[#B07D62]'
                           }`}
                         >
                           <Plus className="w-4 h-4" />
-                        </span>
+                        </motion.span>
                       </button>
                     </h3>
 
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      hidden={!isOpen}
-                      className="pb-6 pr-2 sm:pr-12"
-                    >
-                      <p className="text-base leading-[1.72] text-[#5C645F] max-w-[62ch]">
-                        {item.answer}
-                      </p>
-                    </div>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={buttonId}
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 1 }
+                              : { height: 0, opacity: 0 }
+                          }
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { height: 0, opacity: 0 }
+                          }
+                          transition={{
+                            duration: 0.34,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pb-6 pr-2 sm:pr-12">
+                            <p className="text-base leading-[1.72] text-[#5C645F] max-w-[62ch]">
+                              {item.answer}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               })}

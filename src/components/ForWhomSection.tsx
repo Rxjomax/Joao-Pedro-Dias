@@ -1,17 +1,30 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { DEMAND_ITEMS, SITE_CONFIG } from '../data/content';
+import { AnimatedDivider } from './AnimatedDivider';
 import { Reveal } from './Reveal';
 import { ResilientImage } from './ResilientImage';
 
 export function ForWhomSection() {
   const [first, second, third, fourth] = DEMAND_ITEMS;
+  const prefersReducedMotion = useReducedMotion();
+
+  const cardInteraction = prefersReducedMotion
+    ? {}
+    : {
+        whileHover: { y: -4 },
+        whileTap: { scale: 0.99 },
+        transition: { duration: 0.24, ease: [0.16, 1, 0.3, 1] as const },
+      };
 
   return (
     <section
       id="para-quem"
       aria-labelledby="para-quem-heading"
-      className="py-20 sm:py-28 border-t border-[#E6E2D8]"
+      className="py-20 sm:py-28 relative"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <AnimatedDivider className="mb-20 sm:mb-28 -mt-20 sm:-mt-28" />
+
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-16">
             <div className="lg:col-span-7">
@@ -37,11 +50,14 @@ export function ForWhomSection() {
           </div>
         </Reveal>
 
-        {/* Asymmetric Editorial Bento Grid with João Pedro's Real Visuals */}
+        {/* Asymmetric Editorial Bento Grid with Tactile Hover & Tap Motion */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
-          {/* Card 01: Wide Featured Split Card with Arched Golden Window Photo */}
+          {/* Card 01 */}
           <Reveal className="lg:col-span-7">
-            <article className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-colors duration-200 hover:border-[#B07D62]/60">
+            <motion.article
+              {...cardInteraction}
+              className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-colors duration-300 hover:border-[#B07D62]/70 hover:shadow-[0_14px_36px_rgba(30,42,36,0.06)]"
+            >
               <div className="md:col-span-7 p-7 sm:p-9 flex flex-col justify-between gap-6">
                 <div>
                   <span className="font-serif text-2xl text-[#8A5A40] block mb-4 tabular-nums">
@@ -68,12 +84,15 @@ export function ForWhomSection() {
                   imgClassName="object-center"
                 />
               </div>
-            </article>
+            </motion.article>
           </Reveal>
 
-          {/* Card 02: Warm Sand Soft Surface */}
-          <Reveal delay={0.07} className="lg:col-span-5">
-            <article className="h-full rounded-3xl bg-[#EFECE4] p-7 sm:p-9 flex flex-col justify-between gap-6 transition-colors duration-200 hover:bg-[#EAE6DC]">
+          {/* Card 02 */}
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <motion.article
+              {...cardInteraction}
+              className="h-full rounded-3xl bg-[#EFECE4] p-7 sm:p-9 flex flex-col justify-between gap-6 transition-colors duration-300 hover:bg-[#EAE5DA] hover:shadow-[0_14px_36px_rgba(30,42,36,0.05)]"
+            >
               <div>
                 <span className="font-serif text-2xl text-[#8A5A40] block mb-4 tabular-nums">
                   {second.number}
@@ -88,12 +107,15 @@ export function ForWhomSection() {
               <p className="pt-5 border-t border-[#DED8CC] text-sm text-[#1E2A24]/85">
                 {second.note}
               </p>
-            </article>
+            </motion.article>
           </Reveal>
 
-          {/* Card 03: Clean White Surface with Authentic "Dar nome" Graphic */}
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <article className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] p-7 sm:p-9 flex flex-col justify-between gap-6 transition-colors duration-200 hover:border-[#B07D62]/60">
+          {/* Card 03 */}
+          <Reveal delay={0.12} className="lg:col-span-5">
+            <motion.article
+              {...cardInteraction}
+              className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] p-7 sm:p-9 flex flex-col justify-between gap-6 transition-colors duration-300 hover:border-[#B07D62]/70 hover:shadow-[0_14px_36px_rgba(30,42,36,0.06)]"
+            >
               <div>
                 <div className="flex items-start justify-between gap-4 mb-5">
                   <span className="font-serif text-2xl text-[#8A5A40] tabular-nums">
@@ -117,12 +139,15 @@ export function ForWhomSection() {
               <p className="pt-5 border-t border-[#E6E2D8] text-sm text-[#1E2A24]/85">
                 {third.note}
               </p>
-            </article>
+            </motion.article>
           </Reveal>
 
-          {/* Card 04: Deep Moss Focal Anchor with Authentic Watercolor Artwork */}
-          <Reveal delay={0.14} className="lg:col-span-7">
-            <article className="h-full rounded-3xl bg-[#1E2A24] text-[#F7F5F0] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+          {/* Card 04 */}
+          <Reveal delay={0.16} className="lg:col-span-7">
+            <motion.article
+              {...cardInteraction}
+              className="h-full rounded-3xl bg-[#1E2A24] text-[#F7F5F0] overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-shadow duration-300 hover:shadow-[0_18px_44px_rgba(30,42,36,0.18)]"
+            >
               <div className="md:col-span-8 p-7 sm:p-10 flex flex-col justify-between gap-6">
                 <div>
                   <span className="font-serif text-2xl text-[#D9A78B] block mb-4 tabular-nums">
@@ -149,7 +174,7 @@ export function ForWhomSection() {
                   imgClassName="object-center"
                 />
               </div>
-            </article>
+            </motion.article>
           </Reveal>
         </div>
       </div>

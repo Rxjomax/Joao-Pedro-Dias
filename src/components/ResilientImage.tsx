@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface ResilientImageProps {
   src: string;
@@ -7,6 +8,7 @@ interface ResilientImageProps {
   className?: string;
   imgClassName?: string;
   loading?: 'eager' | 'lazy';
+  animateReveal?: boolean;
 }
 
 export function ResilientImage({
@@ -16,8 +18,10 @@ export function ResilientImage({
   className = '',
   imgClassName = '',
   loading = 'lazy',
+  animateReveal = true,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   if (hasError) {
     return (
@@ -35,15 +39,30 @@ export function ResilientImage({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#EFECE4] ${className}`}>
-      <img
-        src={src}
-        alt={alt}
-        loading={loading}
-        referrerPolicy="no-referrer"
-        onError={() => setHasError(true)}
-        className={`w-full h-full object-cover ${imgClassName}`}
-      />
+    <div className={`relative overflow-hidden bg-[#EFECE4] group/img ${className}`}>
+      {animateReveal && !prefersReducedMotion ? (
+        <motion.img
+          src={src}
+          alt={alt}
+          loading={loading}
+          referrerPolicy="no-referrer"
+          onError={() => setHasError(true)}
+          initial={{ scale: 1.07, opacity: 0.85 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+          className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-[1.03] ${imgClassName}`}
+        />
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          loading={loading}
+          referrerPolicy="no-referrer"
+          onError={() => setHasError(true)}
+          className={`w-full h-full object-cover ${imgClassName}`}
+        />
+      )}
     </div>
   );
 }

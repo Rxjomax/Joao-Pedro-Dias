@@ -1,17 +1,35 @@
+import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { PROCESS_STEPS, getWhatsAppUrl } from '../data/content';
+import { AnimatedDivider } from './AnimatedDivider';
 import { Reveal } from './Reveal';
 
 export function ProcessSection() {
+  const timelineRef = useRef<HTMLOListElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
   const whatsappUrl = getWhatsAppUrl();
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 78%', 'end 68%'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   return (
     <section
       id="como-funciona"
       aria-labelledby="como-funciona-heading"
-      className="py-20 sm:py-28 border-t border-[#E6E2D8]"
+      className="py-20 sm:py-28 relative"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <AnimatedDivider className="mb-20 sm:mb-28 -mt-20 sm:-mt-28" />
+
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-20">
             <div className="max-w-2xl">
@@ -27,39 +45,70 @@ export function ProcessSection() {
               </h2>
             </div>
 
-            <a
+            <motion.a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 min-h-[48px] text-[15px] font-medium text-[#1E2A24] hover:text-[#8A5A40] transition-colors whitespace-nowrap self-start lg:self-end"
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              className="inline-flex items-center gap-2 min-h-[48px] text-[15px] font-medium text-[#1E2A24] hover:text-[#8A5A40] transition-colors whitespace-nowrap self-start lg:self-end group"
             >
               <span className="editorial-underline">Consultar horários disponíveis</span>
-              <ArrowUpRight className="w-4 h-4 text-[#8A5A40]" aria-hidden="true" />
-            </a>
+              <ArrowUpRight
+                className="w-4 h-4 text-[#8A5A40] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </motion.a>
           </div>
         </Reveal>
 
-        {/* Horizontal Timeline on Desktop, Vertical Guided Sequence on Mobile */}
-        <ol className="relative grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-10">
-          {/* Desktop Continuous Horizontal Guide Line */}
+        {/* Scroll-Drawn Horizontal Timeline (Desktop) & Vertical Timeline (Mobile) */}
+        <ol
+          ref={timelineRef}
+          className="relative grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-10"
+        >
+          {/* Desktop Base Track + Scroll-Drawn Bronze Progress Line */}
           <div
             aria-hidden="true"
             className="hidden lg:block absolute top-[22px] left-0 right-0 h-px bg-[#E6E2D8]"
           />
+          {!prefersReducedMotion && (
+            <motion.div
+              aria-hidden="true"
+              style={{ scaleX: smoothProgress }}
+              className="hidden lg:block absolute top-[21.5px] left-0 right-0 h-[2px] bg-[#B07D62] origin-left"
+            />
+          )}
 
-          {/* Mobile Continuous Vertical Guide Line */}
+          {/* Mobile Base Track + Scroll-Drawn Vertical Bronze Progress Line */}
           <div
             aria-hidden="true"
             className="lg:hidden absolute top-5 bottom-5 left-[21px] w-px bg-[#E6E2D8]"
           />
+          {!prefersReducedMotion && (
+            <motion.div
+              aria-hidden="true"
+              style={{ scaleY: smoothProgress }}
+              className="lg:hidden absolute top-5 bottom-5 left-[20.5px] w-[2px] bg-[#B07D62] origin-top"
+            />
+          )}
 
           {PROCESS_STEPS.map((step, index) => (
-            <Reveal key={step.number} delay={index * 0.08}>
-              <li className="relative pl-14 lg:pl-0 lg:pt-14 flex flex-col">
-                {/* Step Number Marker */}
-                <div className="absolute left-0 top-0 w-11 h-11 rounded-full bg-[#F7F5F0] border border-[#B07D62]/70 flex items-center justify-center font-serif text-lg text-[#8A5A40] tabular-nums">
+            <Reveal key={step.number} delay={index * 0.12}>
+              <li className="relative pl-16 lg:pl-0 lg:pt-16 flex flex-col">
+                {/* Animated Step Node */}
+                <motion.div
+                  initial={prefersReducedMotion ? false : { scale: 0.78, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.14,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="absolute left-0 top-0 w-11 h-11 rounded-full bg-[#F7F5F0] border border-[#B07D62] flex items-center justify-center font-serif text-lg text-[#8A5A40] tabular-nums shadow-[0_0_0_5px_#F7F5F0]"
+                >
                   {step.number}
-                </div>
+                </motion.div>
 
                 <p className="text-xs font-medium tracking-[0.04em] text-[#8A5A40] mb-2">
                   {step.summary}
