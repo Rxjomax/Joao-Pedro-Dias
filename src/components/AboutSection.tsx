@@ -16,8 +16,6 @@ export function AboutSection() {
   });
 
   const mainPhotoY = useTransform(scrollYProgress, [0, 1], [16, -16]);
-  const secondaryLeftY = useTransform(scrollYProgress, [0, 1], [24, -10]);
-  const secondaryRightY = useTransform(scrollYProgress, [0, 1], [10, -24]);
 
   const credentials = [
     {
@@ -26,22 +24,11 @@ export function AboutSection() {
     },
     {
       label: 'Formação',
-      content: `Psicólogo Clínico graduado pela ${SITE_CONFIG.university}`,
-    },
-    {
-      label: 'Atuação esportiva',
       content: (
-        <>
-          Psicólogo da{' '}
-          <a
-            href={SITE_CONFIG.clubInstagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#1E2A24] underline decoration-[#B07D62]/60 underline-offset-4 hover:text-[#8A5A40] transition-colors"
-          >
-            @basedonauticope
-          </a>
-        </>
+        <ul className="space-y-1.5">
+          <li>— Psicólogo Clínico graduado pela {SITE_CONFIG.university}</li>
+          <li>— {SITE_CONFIG.psychoanalysisTraining}</li>
+        </ul>
       ),
     },
     {
@@ -60,9 +47,9 @@ export function AboutSection() {
         <AnimatedDivider className="mb-20 sm:mb-28 -mt-20 sm:-mt-28" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-          {/* Editorial Photo Composition with Scroll Parallax Depth */}
+          {/* Real Recife Consultório Photograph */}
           <div ref={photosRef} className="lg:col-span-5">
-            <div className="max-w-[460px] lg:max-w-none mx-auto lg:mx-0 space-y-4">
+            <div className="max-w-[460px] lg:max-w-none mx-auto lg:mx-0">
               <motion.figure
                 style={prefersReducedMotion ? undefined : { y: mainPhotoY }}
               >
@@ -80,39 +67,10 @@ export function AboutSection() {
                   </figcaption>
                 </Reveal>
               </motion.figure>
-
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <motion.figure
-                  style={prefersReducedMotion ? undefined : { y: secondaryLeftY }}
-                >
-                  <Reveal delay={0.1}>
-                    <ResilientImage
-                      src={SITE_CONFIG.images.graduationPortrait}
-                      alt="João Pedro Dias sorrindo com seu diploma de Psicologia pela UFPE"
-                      fallbackLabel="Formação UFPE"
-                      className="aspect-[4/5] w-full rounded-2xl border border-[#E6E2D8]"
-                      imgClassName="object-top"
-                    />
-                  </Reveal>
-                </motion.figure>
-                <motion.figure
-                  style={prefersReducedMotion ? undefined : { y: secondaryRightY }}
-                >
-                  <Reveal delay={0.18}>
-                    <ResilientImage
-                      src={SITE_CONFIG.images.poetryRain}
-                      alt="Anotação manuscrita em papel artesanal publicada no @jpdiaspsi: Chuva, ecoava, me faz harmonia"
-                      fallbackLabel="Escrita e escuta"
-                      className="aspect-[4/5] w-full rounded-2xl border border-[#E6E2D8]"
-                      imgClassName="object-center"
-                    />
-                  </Reveal>
-                </motion.figure>
-              </div>
             </div>
           </div>
 
-          {/* Biography & Staggered Credentials */}
+          {/* Biography & Credentials */}
           <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7 flex flex-col">
             <p className="text-sm font-medium tracking-[0.03em] text-[#8A5A40] mb-3">
               Sobre João Pedro Dias
@@ -124,21 +82,21 @@ export function AboutSection() {
             >
               Escuta clínica ética, presença{' '}
               <em className="italic font-normal text-[#8A5A40]">humana</em> e cuidado
-              com cada detalhe.
+              com cada singularidade.
             </h2>
 
             <div className="mt-7 space-y-5 text-base sm:text-[1.05rem] leading-[1.72] text-[#5C645F] max-w-[60ch]">
               <p>
-                Sou João Pedro Dias, psicólogo clínico graduado pela Universidade Federal
-                de Pernambuco (UFPE) e registrado no {SITE_CONFIG.crp}. Além da prática em
-                consultório em Recife e no atendimento online, atuo também como psicólogo
-                nas categorias de base do Náutico.
+                Sou João Pedro Dias. Acredito em uma psicoterapia que une rigor ético,
+                sensibilidade e proximidade real — onde dar nome ao que se sente deixa de
+                ser um peso solitário e se torna ponto de partida para construir caminhos
+                mais possíveis e autênticos.
               </p>
               <p>
-                Acredito em uma psicoterapia que une rigor ético, sensibilidade e
-                proximidade real — onde dar nome ao que se sente deixa de ser um peso
-                solitário e se torna ponto de partida para construir caminhos mais
-                possíveis e autênticos.
+                Sou formado em Psicologia pela UFPE e venho numa trajetória de estudos e
+                aperfeiçoamento com foco na clínica psicanalítica. Além do trabalho na
+                clínica, também desenvolvo trabalhos de grupo, palestras e outros
+                trabalhos como psicólogo.
               </p>
             </div>
 

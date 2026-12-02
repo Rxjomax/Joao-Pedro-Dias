@@ -3,8 +3,7 @@ export const SITE_CONFIG = {
   role: 'Psicólogo Clínico',
   crp: 'CRP 02/33312',
   university: 'UFPE (Universidade Federal de Pernambuco)',
-  clubRole: 'Psicólogo das categorias de base do Náutico (@basedonauticope)',
-  clubInstagramUrl: 'https://www.instagram.com/basedonauticope/',
+  psychoanalysisTraining: 'Formação em Clínica Psicanalítica para Adultos no CPPL',
   city: 'Recife, PE',
   modality: 'Atendimento Online e Presencial',
   phoneDisplay: '(81) 99240-4949',
@@ -21,9 +20,7 @@ export const SITE_CONFIG = {
   images: {
     heroPortrait: '/assets/jp/retrato-hero.jpg',
     studioSpace: '/assets/aistudio/image_3c8c1471.png',
-    graduationPortrait: '/assets/jp/retrato-formatura.jpg',
     archedWindow: '/assets/jp/janela-arco.jpg',
-    darNomeGraphic: '/assets/jp/dar-nome.jpg',
     watercolorSea: '/assets/jp/aquarela-mar.jpg',
     poetryRain: '/assets/jp/poesia-chuva.jpg',
   },
@@ -53,7 +50,6 @@ export interface DemandItem {
   number: string;
   title: string;
   description: string;
-  note: string;
 }
 
 export const DEMAND_ITEMS: DemandItem[] = [
@@ -61,29 +57,25 @@ export const DEMAND_ITEMS: DemandItem[] = [
     number: '01',
     title: 'Quando a vida pesa',
     description:
-      'Para momentos de ansiedade, cansaço emocional e sobrecarga mental — quando o pensamento não desacelera e a rotina começa a perder respiro e sentido.',
-    note: 'Escuta atenta para desacelerar e organizar o que está pesado demais para carregar sozinho.',
+      'Seja por ansiedade, cansaço emocional e sobrecarga mental — quando o pensamento não desacelera e a rotina começa a perder o respiro e o sentido.',
   },
   {
     number: '02',
     title: 'Relacionamentos e limites',
     description:
-      'Dificuldade de dizer não sem culpa, padrões afetivos que se repetem ou desgaste na convivência familiar, amorosa e profissional.',
-    note: 'Clareza sobre o que é seu e o que pertence ao outro.',
+      'Dificuldade de dizer não sem culpa, padrões afetivos que se repetem ou desgaste na convivência familiar, amorosa e profissional. Clareza sobre o que é seu e o que pertence ao outro.',
   },
   {
     number: '03',
     title: 'Dar nome ao que se sente',
     description:
-      'Dar nome para prevenir, dar nome para remediar. Um espaço de autoconhecimento para olhar para a própria história com honestidade e sair do piloto automático.',
-    note: 'Aprofundamento no seu ritmo, sem fórmulas prontas.',
+      'Dar nome para prevenir, dar nome para remediar. Um espaço de autoconhecimento para olhar para a própria história, traumas e questões com acolhimento, cuidado e calma.',
   },
   {
     number: '04',
     title: 'Transições e a beleza do possível',
     description:
-      'Mudanças de ciclo, cobranças excessivas, lutos ou fases em que o caminho antigo já não cabe — aprendendo a sustentar escolhas reais e aproveitar a imperfeita beleza das coisas possíveis.',
-    note: 'Acompanhamento próximo em fases de reorganização interna.',
+      'Mudanças de ciclo, cobranças excessivas, lutos ou fases em que já não cabemos mais — aprendendo a sustentar escolhas reais e aproveitar a imperfeita beleza do que é possível.',
   },
 ];
 
@@ -107,14 +99,13 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: 'Sessão inicial',
     summary: 'Escuta acolhedora e alinhamento',
     detail:
-      'Um primeiro encontro de 50 minutos para ouvir o que trouxe você até aqui, compreender o seu momento atual e alinhar como conduziremos o processo terapêutico.',
+      'Um primeiro encontro para ouvir o que trouxe você até aqui, compreender o seu momento atual, tirar dúvidas e alinhar como conduziremos o processo terapêutico.',
   },
   {
     number: '03',
     title: 'Processo contínuo',
-    summary: 'Encontros semanais no seu ritmo',
-    detail:
-      'Sessões regulares com sigilo ético absoluto, continuidade e presença — construindo recursos emocionais concretos que atravessam a semana fora do consultório.',
+    summary: 'Encontros periódicos',
+    detail: 'Sessões regulares com sigilo ético, continuidade e presença.',
   },
 ];
 
@@ -144,7 +135,8 @@ export const REVIEW_ITEMS: ReviewItem[] = [
     id: 'rev-3',
     label: 'Avaliação verificada',
     context: 'Google · 5 estrelas',
-    quote: 'O melhor que tem aí na região!',
+    quote:
+      'Atendimento acolhedor, uma escuta ativa e empática. Além disso, pontual e um profissional muito capacitado. Obrigada por tanto, João!',
   },
 ];
 
@@ -159,30 +151,24 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'duracao',
     question: 'Qual é a duração e a frequência das sessões?',
     answer:
-      'Cada sessão tem duração de 50 minutos. Em geral, os encontros acontecem uma vez por semana, em dia e horário reservados exclusivamente para você, favorecendo continuidade e profundidade.',
+      'O tempo de sessão não é pensado na lógica do relógio, mas na lógica do discurso, o que implica em não existir um tempo pré-estabelecido. No entanto, a janela de tempo reservada na agenda é de 50 minutos. Em geral, os encontros acontecem uma vez por semana, em dia e horário reservados exclusivamente para você, favorecendo a continuidade do acompanhamento.',
   },
   {
     id: 'valores',
     question: 'Como funcionam os valores e o recibo para reembolso?',
     answer:
-      'Os atendimentos são particulares e o valor da sessão é informado diretamente no primeiro contato pelo WhatsApp, respeitando as diretrizes do Conselho Federal de Psicologia. Emito recibo oficial com registro no CRP 02/33312 para solicitação de reembolso junto ao plano de saúde, quando previsto em sua apólice.',
+      'Os atendimentos são particulares e o valor da sessão é informado diretamente no primeiro contato, respeitando as diretrizes do Conselho Federal de Psicologia. Emito recibo oficial para solicitação de reembolso junto ao plano de saúde, quando previsto em sua apólice.',
   },
   {
     id: 'sigilo',
     question: 'O atendimento online mantém o mesmo sigilo do presencial em Recife?',
     answer:
-      'Sim. Todas as sessões online acontecem por videochamada em ambiente privado, seguindo integralmente o Código de Ética Profissional do Psicólogo e a resolução do CFP. Para sua tranquilidade, recomenda-se estar em um local reservado e utilizar fones de ouvido.',
+      'Sim. Todas as sessões online acontecem por videochamada em ambiente privado, seguindo integralmente o Código de Ética Profissional do Psicólogo e a resolução do CFP. Para sua tranquilidade, recomenda-se estar em um local reservado e utilizar fones de ouvido, além de suspender as notificações de celular.',
   },
   {
     id: 'primeira-sessao',
     question: 'Preciso saber exatamente o que dizer na primeira sessão?',
     answer:
-      'Não. É muito comum chegar sem conseguir organizar tudo em palavras. A primeira sessão existe justamente para acolher o que estiver presente naquele momento e irmos dando nome, juntos e sem pressa, ao que você está vivendo.',
-  },
-  {
-    id: 'remarcacao',
-    question: 'Como funciona a política de remarcação ou cancelamento?',
-    answer:
-      'Imprevistos acontecem. Caso precise remarcar sua sessão, basta avisar com pelo menos 24 horas de antecedência para realocarmos o encontro dentro da disponibilidade da semana.',
+      'Não. É muito comum chegar sem conseguir organizar tudo em palavras. A primeira sessão existe justamente para acolher o que estiver presente naquele momento e irmos tecendo um processo juntos.',
   },
 ];

@@ -34,7 +34,7 @@ export function ProcessSection() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-20">
             <div className="max-w-2xl">
               <p className="text-sm font-medium tracking-[0.03em] text-[#8A5A40] mb-3">
-                Como funciona a psicoterapia
+                Como funcionam as sessões
               </p>
               <h2
                 id="como-funciona-heading"

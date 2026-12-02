@@ -40,29 +40,25 @@ export function HeroSection() {
               {...fadeUp(0.02)}
               className="text-sm font-medium tracking-[0.03em] text-[#8A5A40] mb-5 sm:mb-6"
             >
-              Psicoterapia Online{' '}
-              <span aria-hidden="true" className="mx-1.5 text-[#B07D62]">
-                ·
-              </span>{' '}
-              Presencial em Recife
+              Atendimento Online e Presencial em Recife
             </motion.p>
 
             <motion.h1
               {...fadeUp(0.09)}
-              className="font-serif font-normal text-[#1E2A24] text-[clamp(2.5rem,4.9vw,4.45rem)] leading-[1.06] tracking-[-0.018em] max-w-[16ch] sm:max-w-[18ch]"
+              className="font-serif font-normal text-[#1E2A24] text-[clamp(2.45rem,4.7vw,4.3rem)] leading-[1.06] tracking-[-0.018em] max-w-[18ch]"
             >
-              Um espaço seguro para{' '}
-              <em className="italic font-normal text-[#8A5A40]">dar nome</em> ao que você
-              sente e construir novos caminhos.
+              Um espaço seguro para falar,{' '}
+              <em className="italic font-normal text-[#8A5A40]">dar nome</em> e
+              desbravar outras formas de ser quem somos.
             </motion.h1>
 
             <motion.p
               {...fadeUp(0.17)}
               className="mt-6 sm:mt-7 text-base sm:text-[1.08rem] leading-[1.7] text-[#5C645F] max-w-[54ch]"
             >
-              Psicoterapia clínica conduzida com ética, acolhimento e cuidado com cada
-              detalhe. Um lugar para desacelerar, elaborar o que pesa e sustentar
-              escolhas mais verdadeiras no seu próprio ritmo.
+              Psicoterapia clínica conduzida com ética e acolhimento à sua
+              singularidade. Um lugar para elaborar os atravessamentos da vida e fazer
+              travessias.
             </motion.p>
 
             <motion.div
@@ -103,7 +99,7 @@ export function HeroSection() {
               {...fadeUp(0.32)}
               className="mt-10 sm:mt-14 pt-6 border-t border-[#E6E2D8] w-full max-w-[54ch] flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#5C645F]"
             >
-              <span>Psicólogo Clínico (UFPE)</span>
+              <span>{SITE_CONFIG.role}</span>
               <span aria-hidden="true" className="text-[#B07D62]">
                 ·
               </span>
@@ -128,7 +124,7 @@ export function HeroSection() {
                 className="absolute -inset-2.5 sm:-inset-3 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 rounded-t-[11.5rem] sm:rounded-t-[14rem] rounded-b-[2rem] border border-[#B07D62]/35 pointer-events-none"
               />
 
-              <motion.figure
+              <motion.div
                 style={prefersReducedMotion ? undefined : { y: portraitY }}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -143,11 +139,7 @@ export function HeroSection() {
                   className="aspect-[3/4] w-full rounded-t-[11rem] sm:rounded-t-[14rem] rounded-b-[1.75rem] border border-[#E6E2D8] shadow-[0_18px_48px_rgba(30,42,36,0.08)]"
                   imgClassName="object-top"
                 />
-                <figcaption className="mt-3.5 flex items-center justify-between text-xs text-[#5C645F] px-1">
-                  <span>{SITE_CONFIG.name}</span>
-                  <span>{SITE_CONFIG.crp}</span>
-                </figcaption>
-              </motion.figure>
+              </motion.div>
             </div>
           </div>
         </div>
