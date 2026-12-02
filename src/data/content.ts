@@ -154,19 +154,19 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'duracao',
     question: 'Qual é a duração e a frequência das sessões?',
     answer:
-      'O tempo de sessão não é pensado na lógica do relógio, mas na lógica do discurso, o que implica em não existir um tempo pré-estabelecido. No entanto, a janela de tempo reservada na agenda é de 50 minutos. Em geral, os encontros acontecem uma vez por semana, em dia e horário reservados exclusivamente para você, favorecendo a continuidade do acompanhamento.',
+      'As sessões costumam ser semanais, em dia e horário exclusivos, com duração média de 40 minutos e pequenas variações conforme o andamento da fala. Isso sustenta a continuidade do processo com clareza e cuidado clínico.',
   },
   {
     id: 'valores',
     question: 'Como funcionam os valores e o recibo para reembolso?',
     answer:
-      'Os atendimentos são particulares e o valor da sessão é informado diretamente no primeiro contato, respeitando as diretrizes do Conselho Federal de Psicologia. Emito recibo oficial para solicitação de reembolso junto ao plano de saúde, quando previsto em sua apólice.',
+      'Os atendimentos são particulares e o valor da sessão é informado diretamente no primeiro contato, respeitando as diretrizes do Conselho Federal de Psicologia. Emito recibo oficial para que você possa fazer solicitação de reembolso junto ao plano de saúde, quando previsto em sua apólice.',
   },
   {
     id: 'sigilo',
     question: 'O atendimento online mantém o mesmo sigilo do presencial em Recife?',
     answer:
-      'Sim. Todas as sessões online acontecem por videochamada em ambiente privado, seguindo integralmente o Código de Ética Profissional do Psicólogo e a resolução do CFP. Para sua tranquilidade, recomenda-se estar em um local reservado e utilizar fones de ouvido, além de suspender as notificações de celular.',
+      'Sim. Todas as sessões online acontecem por chamada de vídeo e/ou de áudio em ambiente privado, seguindo integralmente o Código de Ética Profissional do Psicólogo e a resolução do CFP. Para sua tranquilidade, recomenda-se estar em um local reservado e utilizar fones de ouvido, além de suspender as notificações de celular.',
   },
   {
     id: 'primeira-sessao',
