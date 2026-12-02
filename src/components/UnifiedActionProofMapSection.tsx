@@ -81,15 +81,15 @@ export function UnifiedActionProofMapSection() {
                 className="pointer-events-none absolute -right-10 -top-12 w-44 h-44 rounded-full border border-[#D9A78B]/20"
               />
 
-              <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10">
+              <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7 lg:gap-10">
                 <div className="max-w-2xl">
-                  <p className="text-xs sm:text-sm font-medium tracking-[0.04em] text-[#D9A78B] mb-2">
+                  <p className="text-base sm:text-lg font-medium tracking-[0.025em] text-[#D9A78B] mb-2.5">
                     Agende sua sessão!
                   </p>
 
                   <h2
                     id="cta-final-heading"
-                    className="font-serif font-normal text-[#F7F5F0] text-[clamp(1.65rem,2.7vw,2.45rem)] leading-[1.12] tracking-[-0.01em]"
+                    className="font-serif font-normal text-[#F7F5F0] text-[clamp(1.7rem,2.75vw,2.5rem)] leading-[1.12] tracking-[-0.01em]"
                   >
                     Dar o primeiro passo não exige ter todas as{' '}
                     <em className="italic font-normal text-[#D9A78B]">respostas</em> —
@@ -102,7 +102,7 @@ export function UnifiedActionProofMapSection() {
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3 shrink-0">
+                <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3.5 shrink-0">
                   <motion.a
                     href={whatsappUrl}
                     target="_blank"
@@ -110,16 +110,16 @@ export function UnifiedActionProofMapSection() {
                     whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                     transition={{ duration: 0.18 }}
-                    className="group inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 rounded-full bg-[#F7F5F0] text-[#1E2A24] text-[15px] font-medium hover:bg-[#EFECE4] transition-colors duration-200 whitespace-nowrap"
+                    className="group inline-flex items-center justify-center gap-3 min-h-[58px] sm:min-h-[60px] px-8 sm:px-9 rounded-full bg-[#F7F5F0] text-[#1E2A24] text-base sm:text-[17px] font-medium hover:bg-[#EFECE4] transition-colors duration-200 whitespace-nowrap shadow-[0_10px_28px_rgba(0,0,0,0.18)]"
                   >
                     <span>Conversar pelo WhatsApp</span>
                     <ArrowUpRight
-                      className="w-4 h-4 text-[#8A5A40] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="w-5 h-5 text-[#8A5A40] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       aria-hidden="true"
                     />
                   </motion.a>
 
-                  <span className="text-sm text-[#F7F5F0]/75 lg:pr-1">
+                  <span className="text-sm sm:text-[15px] text-[#F7F5F0]/78 lg:pr-1">
                     {SITE_CONFIG.phoneDisplay}
                   </span>
                 </div>
