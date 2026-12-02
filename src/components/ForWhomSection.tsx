@@ -115,7 +115,7 @@ export function ForWhomSection() {
                   src={SITE_CONFIG.images.poetryRain}
                   alt="Anotação manuscrita em papel artesanal: Chuva, ecoava, me faz harmonia"
                   fallbackLabel="Escrita e escuta"
-                  className="w-24 sm:w-28 aspect-[4/5] rounded-2xl border border-[#E6E2D8] shrink-0"
+                  className="w-40 sm:w-48 lg:w-52 aspect-[4/5] rounded-2xl border border-[#E6E2D8] shrink-0"
                   imgClassName="object-center"
                 />
               </div>

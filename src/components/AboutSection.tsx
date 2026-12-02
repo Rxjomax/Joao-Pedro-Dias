@@ -81,7 +81,7 @@ export function AboutSection() {
               className="font-serif font-normal text-[#1E2A24] text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] tracking-[-0.015em]"
             >
               Escuta clínica ética, presença{' '}
-              <em className="italic font-normal text-[#8A5A40]">humana</em> e cuidado
+              <em className="italic font-normal text-[#8A5A40]">implicada</em> e cuidado
               com cada singularidade.
             </h2>
 
