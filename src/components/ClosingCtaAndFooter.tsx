@@ -175,6 +175,17 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={SITE_CONFIG.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#8A5A40] transition-colors"
+                >
+                  <span>LinkedIn ({SITE_CONFIG.linkedinHandle})</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#8A5A40]" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
                   href={SITE_CONFIG.googleReviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"

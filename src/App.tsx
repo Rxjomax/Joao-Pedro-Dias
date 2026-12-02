@@ -10,6 +10,7 @@ import { ForWhomSection } from './components/ForWhomSection';
 import { AboutSection } from './components/AboutSection';
 import { ProcessSection } from './components/ProcessSection';
 import { UnifiedActionProofMapSection } from './components/UnifiedActionProofMapSection';
+import { SocialPublicationsFeed } from './components/SocialPublicationsFeed';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/ClosingCtaAndFooter';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -61,6 +62,7 @@ export default function App() {
         <AboutSection />
         <ProcessSection />
         <UnifiedActionProofMapSection />
+        <SocialPublicationsFeed />
         <FaqSection />
         <Footer />
       </main>

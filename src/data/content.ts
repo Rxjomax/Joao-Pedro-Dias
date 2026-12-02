@@ -11,6 +11,8 @@ export const SITE_CONFIG = {
   email: 'jp_psicologia@gmail.com',
   instagramHandle: '@jpdiaspsi',
   instagramUrl: 'https://www.instagram.com/jpdiaspsi/',
+  linkedinHandle: 'in/joaodiasjp',
+  linkedinUrl: 'https://www.linkedin.com/in/joaodiasjp/',
   googleReviewsUrl:
     'https://www.google.com/search?q=joao+pedro+dias+psicologo&ie=UTF-8',
   whatsappDirectUrl: 'https://wa.me/message/XDABCS56L6ZCM1',
@@ -21,6 +23,7 @@ export const SITE_CONFIG = {
     heroPortrait: '/assets/jp/retrato-hero.jpg',
     studioSpace: '/assets/aistudio/image_3c8c1471.png',
     archedWindow: '/assets/jp/janela-arco.jpg',
+    darNomeGraphic: '/assets/jp/dar-nome.jpg',
     watercolorSea: '/assets/jp/aquarela-mar.jpg',
     poetryRain: '/assets/jp/poesia-chuva.jpg',
   },
