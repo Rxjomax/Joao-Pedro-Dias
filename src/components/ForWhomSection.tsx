@@ -38,7 +38,7 @@ export function ForWhomSection() {
                 Para quem deseja fazer das travessias da vida mais cheias de{' '}
                 <em className="italic font-normal text-[#8A5A40]">sentido</em>, para quem
                 procura os sentidos das travessias da vida e para quem as travessias têm
-                sido árduas em demasia.
+                sido árduas demais.
               </h2>
             </div>
 
