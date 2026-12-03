@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   modality: 'Atendimento Online e Presencial',
   phoneDisplay: '(81) 99240-4949',
   phoneHref: 'tel:+5581992404949',
-  email: 'jp_psicologia@gmail.com',
+  email: 'jpdiaspsicologia@gmail.com',
   instagramHandle: '@jpdiaspsi',
   instagramUrl: 'https://www.instagram.com/jpdiaspsi/',
   linkedinHandle: 'in/joaodiasjp',
