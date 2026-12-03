@@ -33,7 +33,7 @@ export function ProcessSection() {
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-20">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium tracking-[0.03em] text-[#8A5A40] mb-3">
+              <p className="text-sm font-medium tracking-[0.03em] text-[#B54812] mb-3">
                 Como funcionam as sessões
               </p>
               <h2
@@ -41,7 +41,7 @@ export function ProcessSection() {
                 className="font-serif font-normal text-[#1E2A24] text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] tracking-[-0.015em]"
               >
                 Um começo simples, transparente e{' '}
-                <em className="italic font-normal text-[#8A5A40]">sem pressa</em>.
+                <em className="italic font-normal text-[#C85A17]">sem pressa</em>.
               </h2>
             </div>
 
@@ -50,11 +50,11 @@ export function ProcessSection() {
               target="_blank"
               rel="noopener noreferrer"
               whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-              className="inline-flex items-center gap-2 min-h-[48px] text-[15px] font-medium text-[#1E2A24] hover:text-[#8A5A40] transition-colors whitespace-nowrap self-start lg:self-end group"
+              className="inline-flex items-center gap-2 min-h-[48px] text-[15px] font-medium text-[#1E2A24] hover:text-[#B54812] transition-colors whitespace-nowrap self-start lg:self-end group"
             >
               <span className="editorial-underline">Consultar horários disponíveis</span>
               <ArrowUpRight
-                className="w-4 h-4 text-[#8A5A40] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="w-4 h-4 text-[#C85A17] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </motion.a>
@@ -66,29 +66,29 @@ export function ProcessSection() {
           ref={timelineRef}
           className="relative grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-10"
         >
-          {/* Desktop Base Track + Scroll-Drawn Bronze Progress Line */}
+          {/* Desktop Base Track + Scroll-Drawn Burnt Orange Progress Line */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-[22px] left-0 right-0 h-px bg-[#E6E2D8]"
+            className="hidden lg:block absolute top-[22px] left-0 right-0 h-px bg-[#DF6D27]/25"
           />
           {!prefersReducedMotion && (
             <motion.div
               aria-hidden="true"
               style={{ scaleX: smoothProgress }}
-              className="hidden lg:block absolute top-[21.5px] left-0 right-0 h-[2px] bg-[#B07D62] origin-left"
+              className="hidden lg:block absolute top-[21.5px] left-0 right-0 h-[2px] bg-[#DF6D27] origin-left"
             />
           )}
 
-          {/* Mobile Base Track + Scroll-Drawn Vertical Bronze Progress Line */}
+          {/* Mobile Base Track + Scroll-Drawn Vertical Burnt Orange Progress Line */}
           <div
             aria-hidden="true"
-            className="lg:hidden absolute top-5 bottom-5 left-[21px] w-px bg-[#E6E2D8]"
+            className="lg:hidden absolute top-5 bottom-5 left-[21px] w-px bg-[#DF6D27]/25"
           />
           {!prefersReducedMotion && (
             <motion.div
               aria-hidden="true"
               style={{ scaleY: smoothProgress }}
-              className="lg:hidden absolute top-5 bottom-5 left-[20.5px] w-[2px] bg-[#B07D62] origin-top"
+              className="lg:hidden absolute top-5 bottom-5 left-[20.5px] w-[2px] bg-[#DF6D27] origin-top"
             />
           )}
 
@@ -105,12 +105,12 @@ export function ProcessSection() {
                     delay: index * 0.14,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="absolute left-0 top-0 w-11 h-11 rounded-full bg-[#F7F5F0] border border-[#B07D62] flex items-center justify-center font-serif text-lg text-[#8A5A40] tabular-nums shadow-[0_0_0_5px_#F7F5F0]"
+                  className="absolute left-0 top-0 w-11 h-11 rounded-full bg-[#F6E8DC] border-2 border-[#DF6D27] flex items-center justify-center font-serif text-lg font-medium text-[#B54812] tabular-nums shadow-[0_0_0_5px_#F7F5F0]"
                 >
                   {step.number}
                 </motion.div>
 
-                <p className="text-xs font-medium tracking-[0.04em] text-[#8A5A40] mb-2">
+                <p className="text-xs font-medium tracking-[0.04em] text-[#B54812] mb-2">
                   {step.summary}
                 </p>
 

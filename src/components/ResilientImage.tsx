@@ -30,7 +30,7 @@ export function ResilientImage({
         aria-label={alt}
         className={`flex flex-col items-center justify-center bg-[#EFECE4] text-[#5C645F] p-8 text-center ${className}`}
       >
-        <div className="w-10 h-px bg-[#B07D62] mb-4" aria-hidden="true" />
+        <div className="w-10 h-px bg-[#DF6D27] mb-4" aria-hidden="true" />
         <span className="font-serif italic text-xl text-[#1E2A24]">
           {fallbackLabel}
         </span>

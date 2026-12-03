@@ -38,7 +38,7 @@ export function HeroSection() {
           <div className="lg:col-span-7 flex flex-col items-start">
             <motion.p
               {...fadeUp(0.02)}
-              className="text-sm font-medium tracking-[0.03em] text-[#8A5A40] mb-5 sm:mb-6"
+              className="text-sm font-medium tracking-[0.03em] text-[#B54812] mb-5 sm:mb-6"
             >
               Atendimento Online e Presencial em Recife
             </motion.p>
@@ -48,7 +48,7 @@ export function HeroSection() {
               className="font-serif font-normal text-[#1E2A24] text-[clamp(2.45rem,4.7vw,4.3rem)] leading-[1.06] tracking-[-0.018em] max-w-[18ch]"
             >
               Um espaço seguro para falar,{' '}
-              <em className="italic font-normal text-[#8A5A40]">dar nome</em> e
+              <em className="italic font-normal text-[#C85A17]">dar nome</em> e
               desbravar outras formas de ser quem somos.
             </motion.h1>
 
@@ -72,11 +72,11 @@ export function HeroSection() {
                 whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                 transition={{ duration: 0.18 }}
-                className="group inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-full bg-[#1E2A24] text-[#F7F5F0] text-[15px] font-medium hover:bg-[#2A3A32] transition-colors duration-200 whitespace-nowrap shadow-[0_6px_20px_rgba(30,42,36,0.12)]"
+                className="group inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-full bg-[#B84A14] text-[#FFFFFF] text-[15px] font-medium hover:bg-[#9F3D0D] transition-colors duration-200 whitespace-nowrap shadow-[0_10px_26px_rgba(184,74,20,0.24)]"
               >
                 <span>Conversar pelo WhatsApp</span>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[#D9A78B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-4 h-4 text-[#FDE6D4] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </motion.a>
@@ -84,11 +84,11 @@ export function HeroSection() {
               <motion.a
                 href="#como-funciona"
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-                className="inline-flex items-center justify-center sm:justify-start gap-2 min-h-[48px] px-2 text-[15px] font-medium text-[#1E2A24] hover:text-[#8A5A40] transition-colors duration-200 whitespace-nowrap group"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 min-h-[48px] px-2 text-[15px] font-medium text-[#1E2A24] hover:text-[#B54812] transition-colors duration-200 whitespace-nowrap group"
               >
                 <span className="editorial-underline">Conhecer o processo</span>
                 <ArrowDown
-                  className="w-4 h-4 text-[#8A5A40] transition-transform duration-200 group-hover:translate-y-1"
+                  className="w-4 h-4 text-[#C85A17] transition-transform duration-200 group-hover:translate-y-1"
                   aria-hidden="true"
                 />
               </motion.a>
@@ -97,14 +97,14 @@ export function HeroSection() {
             {/* Quiet Unboxed Editorial Anchors */}
             <motion.div
               {...fadeUp(0.32)}
-              className="mt-10 sm:mt-14 pt-6 border-t border-[#E6E2D8] w-full max-w-[54ch] flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#5C645F]"
+              className="mt-10 sm:mt-14 pt-6 border-t border-[#DF6D27]/30 w-full max-w-[54ch] flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#5C645F]"
             >
               <span>{SITE_CONFIG.role}</span>
-              <span aria-hidden="true" className="text-[#B07D62]">
+              <span aria-hidden="true" className="text-[#DF6D27]">
                 ·
               </span>
               <span>{SITE_CONFIG.crp}</span>
-              <span aria-hidden="true" className="text-[#B07D62]">
+              <span aria-hidden="true" className="text-[#DF6D27]">
                 ·
               </span>
               <span>Recife e Online</span>
@@ -114,14 +114,14 @@ export function HeroSection() {
           {/* Right Organic Portrait Column with Subtle Scroll Parallax */}
           <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[380px] sm:max-w-[420px] lg:max-w-none">
-              {/* Architectural Offset Hairline drifting gently on scroll */}
+              {/* Architectural Offset Warm Apricot Arch drifting gently on scroll */}
               <motion.div
                 aria-hidden="true"
                 style={prefersReducedMotion ? undefined : { y: frameOutlineY }}
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.95, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -inset-2.5 sm:-inset-3 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 rounded-t-[11.5rem] sm:rounded-t-[14rem] rounded-b-[2rem] border border-[#B07D62]/35 pointer-events-none"
+                className="absolute -inset-2.5 sm:-inset-3 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 rounded-t-[11.5rem] sm:rounded-t-[14rem] rounded-b-[2rem] bg-[#F5E1D0]/75 border border-[#DF6D27]/60 pointer-events-none"
               />
 
               <motion.div
@@ -136,7 +136,7 @@ export function HeroSection() {
                   alt="Retrato do psicólogo clínico João Pedro Dias com iluminação natural"
                   fallbackLabel={SITE_CONFIG.name}
                   loading="eager"
-                  className="aspect-[3/4] w-full rounded-t-[11rem] sm:rounded-t-[14rem] rounded-b-[1.75rem] border border-[#E6E2D8] shadow-[0_18px_48px_rgba(30,42,36,0.08)]"
+                  className="aspect-[3/4] w-full rounded-t-[11rem] sm:rounded-t-[14rem] rounded-b-[1.75rem] border border-[#DF6D27]/30 shadow-[0_18px_48px_rgba(30,42,36,0.08)]"
                   imgClassName="object-top"
                 />
               </motion.div>

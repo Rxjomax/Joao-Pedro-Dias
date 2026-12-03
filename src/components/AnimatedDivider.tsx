@@ -8,7 +8,11 @@ export function AnimatedDivider({ className = '' }: AnimatedDividerProps) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
-    return <div aria-hidden="true" className={`h-px w-full bg-[#E6E2D8] ${className}`} />;
+    return (
+      <div aria-hidden="true" className={`relative h-px w-full bg-[#DF6D27]/25 ${className}`}>
+        <span className="absolute left-0 top-0 h-[2px] w-12 -translate-y-[0.5px] bg-[#DF6D27]" />
+      </div>
+    );
   }
 
   return (
@@ -18,7 +22,9 @@ export function AnimatedDivider({ className = '' }: AnimatedDividerProps) {
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-      className={`h-px w-full bg-[#E6E2D8] origin-left ${className}`}
-    />
+      className={`relative h-px w-full bg-[#DF6D27]/25 origin-left ${className}`}
+    >
+      <span className="absolute left-0 top-0 h-[2px] w-12 -translate-y-[0.5px] bg-[#DF6D27]" />
+    </motion.div>
   );
 }

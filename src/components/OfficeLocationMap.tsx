@@ -138,8 +138,8 @@ function OfficeMapInner({
         >
           <Pin
             background="#1E2A24"
-            borderColor="#B07D62"
-            glyphColor="#F7F5F0"
+            borderColor="#DF6D27"
+            glyphColor="#F08C3A"
             scale={1.15}
           />
         </AdvancedMarker>
@@ -162,7 +162,7 @@ function OfficeMapInner({
               href={resolvedPlace.googleMapsURI}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#8A5A40] underline underline-offset-2 hover:text-[#1E2A24]"
+              className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#B54812] underline underline-offset-2 hover:text-[#1E2A24]"
             >
               <span>Abrir no Google Maps</span>
             </a>
@@ -188,11 +188,11 @@ export function OfficeLocationMap() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-medium tracking-[0.04em] text-[#8A5A40] mb-1.5">
+          <p className="text-xs font-medium tracking-[0.04em] text-[#B54812] mb-1.5">
             Consultório presencial
           </p>
           <h3 className="font-serif text-[1.75rem] sm:text-[2rem] font-normal text-[#1E2A24] leading-[1.12]">
-            Onde nos <em className="italic font-normal text-[#8A5A40]">encontramos</em>
+            Onde nos <em className="italic font-normal text-[#C85A17]">encontramos</em>
           </h3>
         </div>
 
@@ -200,15 +200,15 @@ export function OfficeLocationMap() {
           href={mapsDestinationUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 min-h-[40px] text-sm font-medium text-[#1E2A24] hover:text-[#8A5A40] transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 min-h-[40px] text-sm font-medium text-[#1E2A24] hover:text-[#B54812] transition-colors whitespace-nowrap"
         >
           <span className="editorial-underline">Como chegar</span>
-          <ArrowUpRight className="w-4 h-4 text-[#8A5A40]" aria-hidden="true" />
+          <ArrowUpRight className="w-4 h-4 text-[#C85A17]" aria-hidden="true" />
         </a>
       </div>
 
       {/* Interactive Google Map Canvas (explicit height prevents 0x0 collapse) */}
-      <div className="relative w-full h-[280px] sm:h-[310px] lg:flex-1 lg:min-h-[300px] rounded-2xl overflow-hidden border border-[#E6E2D8] bg-[#EFECE4]">
+      <div className="relative w-full h-[280px] sm:h-[310px] lg:flex-1 lg:min-h-[300px] rounded-2xl overflow-hidden border border-[#DF6D27]/35 bg-[#EFECE4]">
         {apiKey ? (
           <APIProvider apiKey={apiKey} language="pt-BR" region="BR">
             <GoogleMap
@@ -230,8 +230,8 @@ export function OfficeLocationMap() {
             </GoogleMap>
           </APIProvider>
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#EFECE4]">
-            <MapPin className="w-6 h-6 text-[#8A5A40] mb-3" aria-hidden="true" />
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#F6E8DC]">
+            <MapPin className="w-6 h-6 text-[#C85A17] mb-3" aria-hidden="true" />
             <p className="font-serif text-xl text-[#1E2A24]">
               Recife, Pernambuco
             </p>
@@ -242,20 +242,20 @@ export function OfficeLocationMap() {
               href={FALLBACK_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#1E2A24] text-[#F7F5F0] text-sm font-medium hover:bg-[#2A3A32] transition-colors"
+              className="mt-4 inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#B84A14] text-[#FFFFFF] text-sm font-medium hover:bg-[#9F3D0D] transition-colors"
             >
               <span>Abrir no Google Maps</span>
-              <ArrowUpRight className="w-4 h-4 text-[#D9A78B]" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4 text-[#FDE6D4]" aria-hidden="true" />
             </a>
           </div>
         )}
       </div>
 
       {/* Address & Quick Route Strip */}
-      <div className="pt-4 border-t border-[#E6E2D8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="pt-4 border-t border-[#DF6D27]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-2.5 min-w-0">
           <MapPin
-            className="w-4 h-4 text-[#8A5A40] shrink-0 mt-1"
+            className="w-4 h-4 text-[#C85A17] shrink-0 mt-1"
             aria-hidden="true"
           />
           <div className="min-w-0">
@@ -275,9 +275,9 @@ export function OfficeLocationMap() {
           href={mapsDestinationUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#FFFFFF] border border-[#E6E2D8] text-xs sm:text-sm font-medium text-[#1E2A24] hover:border-[#B07D62] transition-colors whitespace-nowrap shrink-0"
+          className="group inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#FFFFFF] border border-[#DF6D27]/45 text-xs sm:text-sm font-medium text-[#1E2A24] hover:bg-[#B84A14] hover:text-[#FFFFFF] hover:border-[#B84A14] transition-colors whitespace-nowrap shrink-0"
         >
-          <Navigation className="w-3.5 h-3.5 text-[#8A5A40]" aria-hidden="true" />
+          <Navigation className="w-3.5 h-3.5 text-[#C85A17] group-hover:text-[#FDE6D4] transition-colors" aria-hidden="true" />
           <span>Ver rota</span>
         </a>
       </div>

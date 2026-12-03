@@ -54,14 +54,20 @@ export function AboutSection() {
                 style={prefersReducedMotion ? undefined : { y: mainPhotoY }}
               >
                 <Reveal>
-                  <ResilientImage
-                    src={SITE_CONFIG.images.studioSpace}
-                    alt="Consultório presencial do psicólogo João Pedro Dias em Recife, com parede verde-oliva, poltrona clara e luz natural"
-                    fallbackLabel="Consultório em Recife"
-                    className="aspect-[3/4] w-full rounded-3xl border border-[#E6E2D8] shadow-[0_14px_38px_rgba(30,42,36,0.06)]"
-                    imgClassName="object-center"
-                  />
-                  <figcaption className="mt-3 text-xs sm:text-sm text-[#5C645F] leading-relaxed">
+                  <div className="relative">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 rounded-3xl bg-[#F5E1D0]/75 border border-[#DF6D27]/50 pointer-events-none"
+                    />
+                    <ResilientImage
+                      src={SITE_CONFIG.images.studioSpace}
+                      alt="Consultório presencial do psicólogo João Pedro Dias em Recife, com parede verde-oliva, poltrona clara e luz natural"
+                      fallbackLabel="Consultório em Recife"
+                      className="relative aspect-[3/4] w-full rounded-3xl border border-[#DF6D27]/35 shadow-[0_14px_38px_rgba(30,42,36,0.06)]"
+                      imgClassName="object-center"
+                    />
+                  </div>
+                  <figcaption className="mt-5 text-xs sm:text-sm text-[#5C645F] leading-relaxed">
                     Consultório presencial em Recife — um espaço reservado, silencioso e
                     acolhedor para escuta sem pressa.
                   </figcaption>
@@ -72,7 +78,7 @@ export function AboutSection() {
 
           {/* Biography & Credentials */}
           <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7 flex flex-col">
-            <p className="text-sm font-medium tracking-[0.03em] text-[#8A5A40] mb-3">
+            <p className="text-sm font-medium tracking-[0.03em] text-[#B54812] mb-3">
               Sobre João Pedro Dias
             </p>
 
@@ -81,7 +87,7 @@ export function AboutSection() {
               className="font-serif font-normal text-[#1E2A24] text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] tracking-[-0.015em]"
             >
               Escuta clínica ética, presença{' '}
-              <em className="italic font-normal text-[#8A5A40]">implicada</em> e cuidado
+              <em className="italic font-normal text-[#C85A17]">implicada</em> e cuidado
               com cada singularidade.
             </h2>
 
@@ -101,7 +107,7 @@ export function AboutSection() {
             </div>
 
             {/* Staggered Hairline Credential List */}
-            <dl className="mt-10 border-t border-[#E6E2D8] divide-y divide-[#E6E2D8]">
+            <dl className="mt-10 border-t border-[#DF6D27]/35 divide-y divide-[#DF6D27]/20">
               {credentials.map((item, idx) => (
                 <motion.div
                   key={item.label}
@@ -115,7 +121,7 @@ export function AboutSection() {
                   }}
                   className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4"
                 >
-                  <dt className="sm:col-span-4 text-sm font-medium text-[#1E2A24]">
+                  <dt className="sm:col-span-4 text-sm font-medium text-[#B54812]">
                     {item.label}
                   </dt>
                   <dd className="sm:col-span-8 text-sm sm:text-[15px] text-[#5C645F]">
@@ -134,22 +140,22 @@ export function AboutSection() {
                 whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
                 transition={{ duration: 0.18 }}
-                className="group inline-flex items-center justify-between gap-4 w-full sm:w-auto min-h-[54px] px-6 py-3 rounded-2xl bg-[#FFFFFF] border border-[#E6E2D8] hover:border-[#B07D62] hover:shadow-[0_10px_28px_rgba(30,42,36,0.06)] transition-all duration-200"
+                className="group inline-flex items-center justify-between gap-4 w-full sm:w-auto min-h-[54px] px-6 py-3 rounded-2xl bg-[#FAF0E6]/75 border border-[#DF6D27]/40 hover:bg-[#F6E8DC] hover:border-[#DF6D27] hover:shadow-[0_10px_28px_rgba(30,42,36,0.06)] transition-all duration-200"
               >
                 <span className="inline-flex items-center gap-3 text-sm sm:text-[15px] text-[#1E2A24]">
                   <Instagram
-                    className="w-[18px] h-[18px] text-[#8A5A40] shrink-0"
+                    className="w-[18px] h-[18px] text-[#C85A17] shrink-0"
                     aria-hidden="true"
                   />
                   <span>
                     Acompanhe reflexões e textos no{' '}
-                    <strong className="font-semibold text-[#1E2A24]">
+                    <strong className="font-semibold text-[#B54812]">
                       {SITE_CONFIG.instagramHandle}
                     </strong>
                   </span>
                 </span>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[#8A5A40] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-4 h-4 text-[#C85A17] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </motion.a>

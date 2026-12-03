@@ -11,9 +11,13 @@
   --color-moss: #1E2A24;
   --color-moss-hover: #2A3A32;
   --color-olive: #5C645F;
-  --color-bronze: #B07D62;
-  --color-bronze-text: #8A5A40;
-  --color-bronze-light: #D9A78B;
+  --color-bronze: #DF6D27;
+  --color-bronze-text: #B54812;
+  --color-bronze-light: #F08C3A;
+  --color-orange: #DF6D27;
+  --color-orange-text: #B54812;
+  --color-orange-display: #C85A17;
+  --color-orange-light: #F08C3A;
 }
 
 @layer base {
@@ -47,7 +51,7 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--color-bronze-text);
+    outline: 2px solid var(--color-orange-text);
     outline-offset: 3px;
     border-radius: 6px;
   }

@@ -35,12 +35,12 @@ export function SchedulingCtaSection() {
             <motion.div
               aria-hidden="true"
               style={prefersReducedMotion ? undefined : { y: innerArcY }}
-              className="pointer-events-none absolute -right-10 -top-12 w-44 h-44 rounded-full border border-[#D9A78B]/20"
+              className="pointer-events-none absolute -right-10 -top-12 w-44 h-44 rounded-full border border-[#F08C3A]/35"
             />
 
             <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7 lg:gap-10">
               <div className="max-w-2xl">
-                <p className="text-xs sm:text-sm font-medium tracking-[0.04em] text-[#D9A78B] mb-2.5">
+                <p className="text-xs sm:text-sm font-medium tracking-[0.04em] text-[#F08C3A] mb-2.5">
                   Agende sua sessão!
                 </p>
 
@@ -49,7 +49,7 @@ export function SchedulingCtaSection() {
                   className="font-serif font-normal text-[#F7F5F0] text-[clamp(1.7rem,2.7vw,2.45rem)] leading-[1.12] tracking-[-0.01em]"
                 >
                   Dar o primeiro passo não exige ter todas as{' '}
-                  <em className="italic font-normal text-[#D9A78B]">respostas</em> —
+                  <em className="italic font-normal text-[#F08C3A]">respostas</em> —
                   apenas disposição para começar.
                 </h2>
 
@@ -67,11 +67,11 @@ export function SchedulingCtaSection() {
                   whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                   transition={{ duration: 0.18 }}
-                  className="group inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 rounded-full bg-[#F7F5F0] text-[#1E2A24] text-[15px] font-medium hover:bg-[#EFECE4] transition-colors duration-200 whitespace-nowrap"
+                  className="group inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 rounded-full bg-[#F08C3A] text-[#1E2A24] text-[15px] font-semibold hover:bg-[#F5A35C] transition-colors duration-200 whitespace-nowrap"
                 >
                   <span>Conversar pelo WhatsApp</span>
                   <ArrowUpRight
-                    className="w-4 h-4 text-[#8A5A40] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="w-4 h-4 text-[#1E2A24] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </motion.a>
@@ -93,16 +93,24 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#E6E2D8] bg-[#F7F5F0] pt-14 pb-12">
+    <footer className="border-t border-[#DF6D27]/35 bg-[#FAF0E6]/50 pt-14 pb-12">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E6E2D8]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#DF6D27]/25">
           {/* Brand & Clinical Info */}
           <div className="md:col-span-5">
             <p className="font-serif text-2xl font-medium text-[#1E2A24]">
               {SITE_CONFIG.name}
             </p>
             <p className="mt-1.5 text-sm text-[#5C645F]">
-              {SITE_CONFIG.role} · {SITE_CONFIG.crp} · UFPE
+              {SITE_CONFIG.role}{' '}
+              <span aria-hidden="true" className="text-[#DF6D27]">
+                ·
+              </span>{' '}
+              {SITE_CONFIG.crp}{' '}
+              <span aria-hidden="true" className="text-[#DF6D27]">
+                ·
+              </span>{' '}
+              UFPE
             </p>
             <p className="mt-4 text-sm text-[#5C645F] leading-relaxed max-w-[40ch]">
               {SITE_CONFIG.modality} em {SITE_CONFIG.city}. Escuta clínica ética,
@@ -112,14 +120,14 @@ export function Footer() {
 
           {/* Navigation Links */}
           <div className="md:col-span-3">
-            <p className="text-xs font-medium tracking-[0.04em] text-[#8A5A40] mb-4">
+            <p className="text-xs font-medium tracking-[0.04em] text-[#B54812] mb-4">
               Navegação
             </p>
             <ul className="space-y-1">
               <li>
                 <a
                   href="#para-quem"
-                  className="inline-flex items-center min-h-[40px] text-sm text-[#5C645F] hover:text-[#1E2A24] transition-colors"
+                  className="inline-flex items-center min-h-[40px] text-sm text-[#5C645F] hover:text-[#B54812] transition-colors"
                 >
                   Para quem é
                 </a>
@@ -128,7 +136,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="inline-flex items-center min-h-[40px] text-sm text-[#5C645F] hover:text-[#1E2A24] transition-colors"
+                    className="inline-flex items-center min-h-[40px] text-sm text-[#5C645F] hover:text-[#B54812] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -139,7 +147,7 @@ export function Footer() {
 
           {/* External Channels & Real Contact */}
           <div className="md:col-span-4">
-            <p className="text-xs font-medium tracking-[0.04em] text-[#8A5A40] mb-4">
+            <p className="text-xs font-medium tracking-[0.04em] text-[#B54812] mb-4">
               Contato e canais
             </p>
             <ul className="space-y-1">
@@ -148,16 +156,16 @@ export function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#8A5A40] transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#B54812] transition-colors"
                 >
                   <span>WhatsApp · {SITE_CONFIG.phoneDisplay}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#8A5A40]" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C85A17]" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#8A5A40] transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#B54812] transition-colors"
                 >
                   <span>{SITE_CONFIG.email}</span>
                 </a>
@@ -167,10 +175,10 @@ export function Footer() {
                   href={SITE_CONFIG.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#8A5A40] transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#B54812] transition-colors"
                 >
                   <span>Instagram ({SITE_CONFIG.instagramHandle})</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#8A5A40]" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C85A17]" aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -178,10 +186,10 @@ export function Footer() {
                   href={SITE_CONFIG.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#8A5A40] transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#B54812] transition-colors"
                 >
                   <span>LinkedIn ({SITE_CONFIG.linkedinHandle})</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#8A5A40]" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C85A17]" aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -189,10 +197,10 @@ export function Footer() {
                   href={SITE_CONFIG.googleReviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#8A5A40] transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[#1E2A24] hover:text-[#B54812] transition-colors"
                 >
                   <span>Avaliações no Google (Recife)</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#8A5A40]" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C85A17]" aria-hidden="true" />
                 </a>
               </li>
             </ul>

@@ -125,7 +125,7 @@ export function SocialPublicationsFeed() {
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div>
-              <p className="text-sm font-medium tracking-[0.03em] text-[#8A5A40] mb-2.5">
+              <p className="text-sm font-medium tracking-[0.03em] text-[#B54812] mb-2.5">
                 Publicações &amp; reflexões
               </p>
               <h2
@@ -133,8 +133,8 @@ export function SocialPublicationsFeed() {
                 className="font-serif font-normal text-[#1E2A24] text-[clamp(1.85rem,3.1vw,2.75rem)] leading-[1.12] tracking-[-0.015em]"
               >
                 Escritas recentes no{' '}
-                <em className="italic font-normal text-[#8A5A40]">Instagram</em> e no{' '}
-                <em className="italic font-normal text-[#8A5A40]">LinkedIn</em>.
+                <em className="italic font-normal text-[#C85A17]">Instagram</em> e no{' '}
+                <em className="italic font-normal text-[#C85A17]">LinkedIn</em>.
               </h2>
               <p className="mt-2.5 text-sm sm:text-[15px] text-[#5C645F] max-w-[54ch]">
                 Passe o mouse sobre um registro para visualizar a prévia ou toque para
@@ -147,7 +147,7 @@ export function SocialPublicationsFeed() {
               <div
                 role="tablist"
                 aria-label="Filtrar publicações por rede"
-                className="inline-flex items-center gap-1 p-1 rounded-full bg-[#EFECE4] border border-[#E6E2D8]"
+                className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6E8DC]/85 border border-[#DF6D27]/30"
               >
                 {filterButtons.map((tab) => {
                   const active = filter === tab.id;
@@ -163,8 +163,8 @@ export function SocialPublicationsFeed() {
                       }}
                       className={`min-h-[38px] px-4 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer ${
                         active
-                          ? 'bg-[#FFFFFF] text-[#1E2A24] shadow-[0_2px_8px_rgba(30,42,36,0.06)]'
-                          : 'text-[#5C645F] hover:text-[#1E2A24]'
+                          ? 'bg-[#B84A14] text-[#FFFFFF] shadow-[0_3px_10px_rgba(184,74,20,0.22)]'
+                          : 'text-[#5C645F] hover:text-[#B54812]'
                       }`}
                     >
                       {tab.label}
@@ -181,10 +181,10 @@ export function SocialPublicationsFeed() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 min-h-[40px] hover:text-[#1E2A24] transition-colors whitespace-nowrap"
                 >
-                  <Instagram className="w-3.5 h-3.5 text-[#8A5A40]" aria-hidden="true" />
+                  <Instagram className="w-3.5 h-3.5 text-[#C85A17]" aria-hidden="true" />
                   <span className="editorial-underline">{SITE_CONFIG.instagramHandle}</span>
                 </a>
-                <span aria-hidden="true" className="text-[#B07D62]">
+                <span aria-hidden="true" className="text-[#DF6D27]">
                   ·
                 </span>
                 <a
@@ -193,7 +193,7 @@ export function SocialPublicationsFeed() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 min-h-[40px] hover:text-[#1E2A24] transition-colors whitespace-nowrap"
                 >
-                  <Linkedin className="w-3.5 h-3.5 text-[#8A5A40]" aria-hidden="true" />
+                  <Linkedin className="w-3.5 h-3.5 text-[#C85A17]" aria-hidden="true" />
                   <span className="editorial-underline">{SITE_CONFIG.linkedinHandle}</span>
                 </a>
               </div>
@@ -227,10 +227,10 @@ export function SocialPublicationsFeed() {
                     type="button"
                     onClick={() => setModalPost(post)}
                     aria-label={`Visualizar publicação: ${post.title}`}
-                    className={`w-full h-full text-left rounded-2xl bg-[#FFFFFF] border p-3.5 flex sm:flex-col items-center sm:items-stretch gap-3.5 transition-all duration-200 cursor-pointer group ${
+                    className={`w-full h-full text-left rounded-2xl border p-3.5 flex sm:flex-col items-center sm:items-stretch gap-3.5 transition-all duration-200 cursor-pointer group ${
                       isHovered
-                        ? 'border-[#B07D62] shadow-[0_12px_30px_rgba(30,42,36,0.08)] -translate-y-0.5'
-                        : 'border-[#E6E2D8] hover:border-[#B07D62]/70'
+                        ? 'bg-[#FFFAF5] border-[#DF6D27] shadow-[0_12px_30px_rgba(30,42,36,0.08)] -translate-y-0.5'
+                        : 'bg-[#FFFFFF] border-[#E6E2D8] hover:border-[#DF6D27]/75 hover:bg-[#FFFAF5]'
                     }`}
                   >
                     {/* Small Subtle Thumbnail */}
@@ -240,14 +240,14 @@ export function SocialPublicationsFeed() {
                         alt={post.imageAlt ?? post.title}
                         fallbackLabel={meta.name}
                         animateReveal={false}
-                        className="w-16 h-16 sm:w-full sm:h-auto sm:aspect-[4/3] rounded-xl border border-[#E6E2D8]/80 shrink-0"
+                        className="w-16 h-16 sm:w-full sm:h-auto sm:aspect-[4/3] rounded-xl border border-[#DF6D27]/25 shrink-0"
                         imgClassName="object-center"
                       />
                     ) : (
-                      <div className="w-16 h-16 sm:w-full sm:aspect-[4/3] rounded-xl bg-[#EFECE4] border border-[#E6E2D8]/80 shrink-0 flex flex-col items-center justify-center p-3 text-center">
+                      <div className="w-16 h-16 sm:w-full sm:aspect-[4/3] rounded-xl bg-[#F6E8DC] border border-[#DF6D27]/30 shrink-0 flex flex-col items-center justify-center p-3 text-center">
                         <PlatformIcon
                           platform={post.platform}
-                          className="w-4 h-4 text-[#8A5A40] mb-1.5"
+                          className="w-4 h-4 text-[#B54812] mb-1.5"
                         />
                         <span className="font-serif italic text-xs sm:text-sm text-[#1E2A24] line-clamp-2">
                           {meta.name}
@@ -261,7 +261,7 @@ export function SocialPublicationsFeed() {
                         <span className="inline-flex items-center gap-1.5 truncate">
                           <PlatformIcon
                             platform={post.platform}
-                            className="w-3 h-3 text-[#8A5A40] shrink-0"
+                            className="w-3 h-3 text-[#C85A17] shrink-0"
                           />
                           <span className="truncate">{meta.name}</span>
                         </span>
@@ -272,7 +272,7 @@ export function SocialPublicationsFeed() {
                         )}
                       </div>
 
-                      <p className="font-serif text-[1.08rem] leading-[1.25] text-[#1E2A24] line-clamp-2 group-hover:text-[#8A5A40] transition-colors">
+                      <p className="font-serif text-[1.08rem] leading-[1.25] text-[#1E2A24] line-clamp-2 group-hover:text-[#B54812] transition-colors">
                         {post.title}
                       </p>
                     </div>
@@ -298,7 +298,7 @@ export function SocialPublicationsFeed() {
                             : { opacity: 0, y: 8, scale: 0.97 }
                         }
                         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className={`hidden lg:block absolute z-40 bottom-[calc(100%+12px)] ${popoverAlignClass} w-[340px] rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] shadow-[0_24px_60px_rgba(30,42,36,0.18)] overflow-hidden`}
+                        className={`hidden lg:block absolute z-40 bottom-[calc(100%+12px)] ${popoverAlignClass} w-[340px] rounded-3xl bg-[#FFFFFF] border border-[#DF6D27]/45 shadow-[0_24px_60px_rgba(30,42,36,0.18)] overflow-hidden`}
                       >
                         {post.image && (
                           <ResilientImage
@@ -313,7 +313,7 @@ export function SocialPublicationsFeed() {
 
                         <div className="p-5">
                           <div className="flex items-center justify-between gap-2 text-xs text-[#5C645F] mb-2.5">
-                            <span className="inline-flex items-center gap-1.5 font-medium text-[#8A5A40]">
+                            <span className="inline-flex items-center gap-1.5 font-medium text-[#B54812]">
                               <PlatformIcon
                                 platform={post.platform}
                                 className="w-3.5 h-3.5"
@@ -340,11 +340,11 @@ export function SocialPublicationsFeed() {
                               href={post.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E2A24] hover:text-[#8A5A40] transition-colors"
+                              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E2A24] hover:text-[#B54812] transition-colors"
                             >
                               <span className="editorial-underline">{meta.cta}</span>
                               <ArrowUpRight
-                                className="w-4 h-4 text-[#8A5A40]"
+                                className="w-4 h-4 text-[#C85A17]"
                                 aria-hidden="true"
                               />
                             </a>
@@ -390,8 +390,8 @@ export function SocialPublicationsFeed() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-lg rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] shadow-[0_28px_70px_rgba(30,42,36,0.28)] overflow-hidden max-h-[88vh] flex flex-col"
             >
-              <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#E6E2D8] bg-[#F7F5F0]/70">
-                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#8A5A40]">
+              <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#DF6D27]/25 bg-[#FAF0E6]/85">
+                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#B54812]">
                   <PlatformIcon
                     platform={modalPost.platform}
                     className="w-4 h-4"
@@ -406,7 +406,7 @@ export function SocialPublicationsFeed() {
                   type="button"
                   onClick={() => setModalPost(null)}
                   aria-label="Fechar prévia da publicação"
-                  className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full border border-[#E6E2D8] bg-[#FFFFFF] text-[#1E2A24] hover:border-[#B07D62] inline-flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full border border-[#DF6D27]/35 bg-[#FFFFFF] text-[#1E2A24] hover:border-[#DF6D27] inline-flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -419,7 +419,7 @@ export function SocialPublicationsFeed() {
                     alt={modalPost.imageAlt ?? modalPost.title}
                     fallbackLabel={getPlatformMeta(modalPost.platform).name}
                     animateReveal={false}
-                    className="w-full aspect-[4/3] max-h-[320px] border-b border-[#E6E2D8]"
+                    className="w-full aspect-[4/3] max-h-[320px] border-b border-[#DF6D27]/20"
                     imgClassName="object-center"
                   />
                 )}
@@ -442,16 +442,16 @@ export function SocialPublicationsFeed() {
                     {modalPost.excerpt}
                   </p>
 
-                  <div className="mt-6 pt-5 border-t border-[#E6E2D8] flex items-center justify-between gap-4">
+                  <div className="mt-6 pt-5 border-t border-[#DF6D27]/20 flex items-center justify-between gap-4">
                     <a
                       href={modalPost.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#1E2A24] text-[#F7F5F0] text-sm font-medium hover:bg-[#2A3A32] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#B84A14] text-[#FFFFFF] text-sm font-medium hover:bg-[#9F3D0D] transition-colors whitespace-nowrap"
                     >
                       <span>{getPlatformMeta(modalPost.platform).cta}</span>
                       <ArrowUpRight
-                        className="w-4 h-4 text-[#D9A78B]"
+                        className="w-4 h-4 text-[#FDE6D4]"
                         aria-hidden="true"
                       />
                     </a>
