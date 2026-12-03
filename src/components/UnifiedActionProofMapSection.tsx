@@ -62,23 +62,23 @@ export function UnifiedActionProofMapSection() {
       ref={sectionRef}
       id="avaliacoes"
       aria-labelledby="cta-final-heading"
-      className="py-16 sm:py-24 bg-[#EFECE4]/65 border-t border-[#DF6D27]/25"
+      className="py-16 sm:py-24 bg-[#EFECE4]/65 border-t border-[#E6E2D8]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <Reveal scale={0.985}>
           {/* Unified 3-in-1 Editorial Architecture */}
-          <div className="rounded-[2rem] overflow-hidden border border-[#DF6D27]/35 bg-[#FFFFFF] shadow-[0_20px_54px_rgba(30,42,36,0.08)]">
+          <div className="rounded-[2rem] overflow-hidden border border-[#E6E2D8] bg-[#FFFFFF] shadow-[0_20px_54px_rgba(30,42,36,0.08)]">
             {/* 1. TOP MODULE: Compact Scheduling Bar */}
             <div className="bg-[#1E2A24] text-[#F7F5F0] px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-11 relative overflow-hidden">
               <motion.div
                 aria-hidden="true"
                 style={prefersReducedMotion ? undefined : { y: outerArcY }}
-                className="pointer-events-none absolute -right-20 -top-24 w-64 h-64 rounded-full border border-[#F08C3A]/20"
+                className="pointer-events-none absolute -right-20 -top-24 w-64 h-64 rounded-full border border-[#F7F5F0]/12"
               />
               <motion.div
                 aria-hidden="true"
                 style={prefersReducedMotion ? undefined : { y: innerArcY }}
-                className="pointer-events-none absolute -right-10 -top-12 w-44 h-44 rounded-full border border-[#F08C3A]/45"
+                className="pointer-events-none absolute -right-10 -top-12 w-44 h-44 rounded-full border border-[#F08C3A]/35"
               />
 
               <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7 lg:gap-10">
@@ -119,7 +119,7 @@ export function UnifiedActionProofMapSection() {
                     />
                   </motion.a>
 
-                  <span className="text-sm sm:text-[15px] font-medium text-[#F08C3A] lg:pr-1">
+                  <span className="text-sm sm:text-[15px] text-[#F7F5F0]/78 lg:pr-1">
                     {SITE_CONFIG.phoneDisplay}
                   </span>
                 </div>
@@ -127,7 +127,7 @@ export function UnifiedActionProofMapSection() {
             </div>
 
             {/* 2 & 3. BOTTOM SPLIT: Reviews (Left) + Google Maps & Address (Right) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#DF6D27]/25">
+            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E6E2D8]">
               {/* 2. BOTTOM-LEFT MODULE: Google Reviews */}
               <div className="lg:col-span-6 p-6 sm:p-9 lg:p-10 flex flex-col justify-between gap-6 bg-[#FFFFFF]">
                 <div className="flex flex-wrap items-end justify-between gap-3">
@@ -152,7 +152,7 @@ export function UnifiedActionProofMapSection() {
                   </a>
                 </div>
 
-                <div className="divide-y divide-[#DF6D27]/20 border-t border-[#DF6D27]/25">
+                <div className="divide-y divide-[#E6E2D8] border-t border-[#E6E2D8]">
                   {REVIEW_ITEMS.map((review, idx) => (
                     <figure key={review.id} className="py-5 first:pt-5 last:pb-1">
                       <div className="flex items-center justify-between gap-3 mb-2.5">
@@ -168,22 +168,20 @@ export function UnifiedActionProofMapSection() {
                             : 'text-[1.25rem] sm:text-[1.35rem]'
                         }`}
                       >
-                        <span className="text-[#DF6D27]">“</span>
-                        {review.quote}
-                        <span className="text-[#DF6D27]">”</span>
+                        “{review.quote}”
                       </blockquote>
                     </figure>
                   ))}
                 </div>
 
-                <p className="pt-4 border-t border-[#DF6D27]/20 text-xs text-[#5C645F] leading-relaxed">
+                <p className="pt-4 border-t border-[#E6E2D8] text-xs text-[#5C645F] leading-relaxed">
                   Trechos reais publicados na ficha de João Pedro Dias — Psicólogo Recife.
                   Por respeito à privacidade, os nomes não são exibidos aqui.
                 </p>
               </div>
 
               {/* 3. BOTTOM-RIGHT MODULE: Interactive Google Maps & Office Address */}
-              <div className="lg:col-span-6 p-6 sm:p-9 lg:p-10 bg-[#FAF0E6]/65 flex flex-col">
+              <div className="lg:col-span-6 p-6 sm:p-9 lg:p-10 bg-[#F7F5F0]/55 flex flex-col">
                 <OfficeLocationMap />
               </div>
             </div>

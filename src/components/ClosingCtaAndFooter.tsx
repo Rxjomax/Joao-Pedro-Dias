@@ -93,24 +93,16 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#DF6D27]/35 bg-[#FAF0E6]/50 pt-14 pb-12">
+    <footer className="border-t border-[#E6E2D8] bg-[#F7F5F0] pt-14 pb-12">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#DF6D27]/25">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E6E2D8]">
           {/* Brand & Clinical Info */}
           <div className="md:col-span-5">
             <p className="font-serif text-2xl font-medium text-[#1E2A24]">
               {SITE_CONFIG.name}
             </p>
             <p className="mt-1.5 text-sm text-[#5C645F]">
-              {SITE_CONFIG.role}{' '}
-              <span aria-hidden="true" className="text-[#DF6D27]">
-                ·
-              </span>{' '}
-              {SITE_CONFIG.crp}{' '}
-              <span aria-hidden="true" className="text-[#DF6D27]">
-                ·
-              </span>{' '}
-              UFPE
+              {SITE_CONFIG.role} · {SITE_CONFIG.crp} · UFPE
             </p>
             <p className="mt-4 text-sm text-[#5C645F] leading-relaxed max-w-[40ch]">
               {SITE_CONFIG.modality} em {SITE_CONFIG.city}. Escuta clínica ética,
@@ -127,7 +119,7 @@ export function Footer() {
               <li>
                 <a
                   href="#para-quem"
-                  className="inline-flex items-center min-h-[40px] text-sm text-[#5C645F] hover:text-[#B54812] transition-colors"
+                  className="inline-flex items-center min-h-[40px] text-sm text-[#5C645F] hover:text-[#1E2A24] transition-colors"
                 >
                   Para quem é
                 </a>
@@ -136,7 +128,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="inline-flex items-center min-h-[40px] text-sm text-[#5C645F] hover:text-[#B54812] transition-colors"
+                    className="inline-flex items-center min-h-[40px] text-sm text-[#5C645F] hover:text-[#1E2A24] transition-colors"
                   >
                     {item.label}
                   </a>

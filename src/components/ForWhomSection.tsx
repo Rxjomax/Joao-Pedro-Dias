@@ -57,15 +57,12 @@ export function ForWhomSection() {
           <Reveal className="lg:col-span-7">
             <motion.article
               {...cardInteraction}
-              className="h-full rounded-3xl bg-[#FFFFFF] border border-[#DF6D27]/30 overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-colors duration-300 hover:border-[#DF6D27]/80 hover:shadow-[0_14px_36px_rgba(30,42,36,0.06)]"
+              className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-colors duration-300 hover:border-[#DF6D27]/75 hover:shadow-[0_14px_36px_rgba(30,42,36,0.06)]"
             >
               <div className="md:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="font-serif text-2xl text-[#C85A17] tabular-nums">
-                    {first.number}
-                  </span>
-                  <span aria-hidden="true" className="h-px w-8 bg-[#DF6D27]/60" />
-                </div>
+                <span className="font-serif text-2xl text-[#C85A17] block mb-4 tabular-nums">
+                  {first.number}
+                </span>
                 <h3 className="font-serif text-[1.75rem] sm:text-[1.95rem] font-normal text-[#1E2A24] leading-[1.15]">
                   {first.title}
                 </h3>
@@ -86,18 +83,15 @@ export function ForWhomSection() {
             </motion.article>
           </Reveal>
 
-          {/* Card 02 — Warm Apricot-Sand Surface */}
+          {/* Card 02 */}
           <Reveal delay={0.08} className="lg:col-span-5">
             <motion.article
               {...cardInteraction}
-              className="h-full rounded-3xl bg-[#F6E8DC] border border-[#DF6D27]/35 p-7 sm:p-9 flex flex-col justify-center transition-colors duration-300 hover:bg-[#F2DFCF] hover:border-[#DF6D27]/70 hover:shadow-[0_14px_36px_rgba(30,42,36,0.05)]"
+              className="h-full rounded-3xl bg-[#EFECE4] border border-transparent p-7 sm:p-9 flex flex-col justify-center transition-colors duration-300 hover:bg-[#EAE5DA] hover:border-[#DF6D27]/50 hover:shadow-[0_14px_36px_rgba(30,42,36,0.05)]"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="font-serif text-2xl text-[#B54812] tabular-nums">
-                  {second.number}
-                </span>
-                <span aria-hidden="true" className="h-px w-8 bg-[#DF6D27]/70" />
-              </div>
+              <span className="font-serif text-2xl text-[#C85A17] block mb-4 tabular-nums">
+                {second.number}
+              </span>
               <h3 className="font-serif text-[1.75rem] sm:text-[1.95rem] font-normal text-[#1E2A24] leading-[1.15]">
                 {second.title}
               </h3>
@@ -107,24 +101,21 @@ export function ForWhomSection() {
             </motion.article>
           </Reveal>
 
-          {/* Card 03 with Handwritten Poetry Note */}
+          {/* Card 03 with Handwritten Poetry Note Moved Here per Client Markup */}
           <Reveal delay={0.12} className="lg:col-span-5">
             <motion.article
               {...cardInteraction}
-              className="h-full rounded-3xl bg-[#FFFFFF] border border-[#DF6D27]/30 p-7 sm:p-9 flex flex-col justify-between gap-5 transition-colors duration-300 hover:border-[#DF6D27]/80 hover:shadow-[0_14px_36px_rgba(30,42,36,0.06)]"
+              className="h-full rounded-3xl bg-[#FFFFFF] border border-[#E6E2D8] p-7 sm:p-9 flex flex-col justify-between gap-5 transition-colors duration-300 hover:border-[#DF6D27]/75 hover:shadow-[0_14px_36px_rgba(30,42,36,0.06)]"
             >
               <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <span className="font-serif text-2xl text-[#C85A17] tabular-nums">
-                    {third.number}
-                  </span>
-                  <span aria-hidden="true" className="h-px w-7 bg-[#DF6D27]/60" />
-                </div>
+                <span className="font-serif text-2xl text-[#C85A17] tabular-nums">
+                  {third.number}
+                </span>
                 <ResilientImage
                   src={SITE_CONFIG.images.poetryRain}
                   alt="Anotação manuscrita em papel artesanal: Chuva, ecoava, me faz harmonia"
                   fallbackLabel="Escrita e escuta"
-                  className="w-40 sm:w-48 lg:w-52 aspect-[4/5] rounded-2xl border border-[#DF6D27]/35 shrink-0"
+                  className="w-40 sm:w-48 lg:w-52 aspect-[4/5] rounded-2xl border border-[#E6E2D8] shrink-0"
                   imgClassName="object-center"
                 />
               </div>
@@ -143,15 +134,12 @@ export function ForWhomSection() {
           <Reveal delay={0.16} className="lg:col-span-7">
             <motion.article
               {...cardInteraction}
-              className="h-full rounded-3xl bg-[#1E2A24] text-[#F7F5F0] border border-[#F08C3A]/35 overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-all duration-300 hover:border-[#F08C3A]/65 hover:shadow-[0_18px_44px_rgba(30,42,36,0.18)]"
+              className="h-full rounded-3xl bg-[#1E2A24] text-[#F7F5F0] border border-[#F08C3A]/20 overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-all duration-300 hover:border-[#F08C3A]/45 hover:shadow-[0_18px_44px_rgba(30,42,36,0.18)]"
             >
               <div className="md:col-span-8 p-7 sm:p-10 flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="font-serif text-2xl text-[#F08C3A] tabular-nums">
-                    {fourth.number}
-                  </span>
-                  <span aria-hidden="true" className="h-px w-8 bg-[#F08C3A]/65" />
-                </div>
+                <span className="font-serif text-2xl text-[#F08C3A] block mb-4 tabular-nums">
+                  {fourth.number}
+                </span>
                 <h3 className="font-serif text-[1.85rem] sm:text-[2.15rem] font-normal text-[#F7F5F0] leading-[1.14] tracking-[0.005em]">
                   {fourth.title}
                 </h3>
@@ -165,7 +153,7 @@ export function ForWhomSection() {
                   src={SITE_CONFIG.images.watercolorSea}
                   alt="Ilustração em aquarela sobre caderno manuscrito retratando um salto em direção ao mar"
                   fallbackLabel="Novos ciclos"
-                  className="w-full aspect-[4/3] md:aspect-[3/4] rounded-2xl border border-[#F08C3A]/35"
+                  className="w-full aspect-[4/3] md:aspect-[3/4] rounded-2xl border border-[#F7F5F0]/15"
                   imgClassName="object-center"
                 />
               </div>

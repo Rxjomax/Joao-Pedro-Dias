@@ -62,7 +62,7 @@ export function FaqSection() {
 
           {/* Fluid Animated Hairline Accordion */}
           <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6">
-            <div className="border-t border-[#DF6D27]/35 divide-y divide-[#DF6D27]/20">
+            <div className="border-t border-[#E6E2D8] divide-y divide-[#E6E2D8]">
               {FAQ_ITEMS.map((item) => {
                 const isOpen = openId === item.id;
                 const panelId = `faq-panel-${item.id}`;
@@ -94,8 +94,8 @@ export function FaqSection() {
                           transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                           className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-200 ${
                             isOpen
-                              ? 'bg-[#B84A14] border-[#B84A14] text-[#FFFFFF]'
-                              : 'bg-[#FAF0E6]/60 border-[#DF6D27]/35 text-[#B54812] group-hover:border-[#DF6D27]'
+                              ? 'bg-[#1E2A24] border-[#DF6D27] text-[#F08C3A]'
+                              : 'bg-[#FFFFFF] border-[#E6E2D8] text-[#1E2A24] group-hover:border-[#DF6D27]'
                           }`}
                         >
                           <Plus className="w-4 h-4" />

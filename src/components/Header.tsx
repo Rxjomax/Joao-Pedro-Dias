@@ -85,11 +85,7 @@ export function Header() {
             {SITE_CONFIG.name}
           </span>
           <span className="text-[11px] sm:text-xs text-[#5C645F] tracking-[0.02em] mt-1 leading-none whitespace-nowrap">
-            {SITE_CONFIG.role}{' '}
-            <span aria-hidden="true" className="text-[#DF6D27]">
-              ·
-            </span>{' '}
-            {SITE_CONFIG.crp}
+            {SITE_CONFIG.role} · {SITE_CONFIG.crp}
           </span>
         </a>
 
@@ -106,8 +102,8 @@ export function Header() {
                 href={item.href}
                 className={`relative text-[15px] transition-colors duration-200 py-2 whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'text-[#B54812] font-medium'
-                    : 'text-[#1E2A24]/80 hover:text-[#B54812]'
+                    ? 'text-[#1E2A24] font-medium'
+                    : 'text-[#1E2A24]/75 hover:text-[#1E2A24]'
                 }`}
               >
                 {item.label}
@@ -132,10 +128,10 @@ export function Header() {
             whileHover={prefersReducedMotion ? undefined : { y: -1 }}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
             transition={{ duration: 0.18 }}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 sm:px-5 rounded-full bg-[#B84A14] text-[#FFFFFF] text-sm font-medium hover:bg-[#9F3D0D] shadow-[0_6px_18px_rgba(184,74,20,0.22)] transition-colors duration-200 whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 sm:px-5 rounded-full bg-[#1E2A24] text-[#F7F5F0] text-sm font-medium border border-[#F08C3A]/30 hover:bg-[#2A3A32] hover:border-[#F08C3A]/60 transition-colors duration-200 whitespace-nowrap shrink-0"
           >
             <span>Agendar sessão</span>
-            <ArrowUpRight className="w-4 h-4 hidden sm:block text-[#FDE6D4]" aria-hidden="true" />
+            <ArrowUpRight className="w-4 h-4 hidden sm:block text-[#F08C3A]" aria-hidden="true" />
           </motion.a>
 
           <motion.button
@@ -145,7 +141,7 @@ export function Header() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu de navegação'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-[#DF6D27]/40 bg-[#FFFFFF]/90 text-[#1E2A24] hover:border-[#DF6D27] transition-colors duration-200"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-[#E6E2D8] bg-[#FFFFFF]/85 text-[#1E2A24] hover:border-[#DF6D27] transition-colors duration-200"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -168,9 +164,9 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden fixed inset-x-0 top-[74px] bottom-0 bg-[#F7F5F0] border-t border-[#DF6D27]/25 overflow-y-auto px-5 py-8 flex flex-col justify-between"
+            className="lg:hidden fixed inset-x-0 top-[74px] bottom-0 bg-[#F7F5F0] border-t border-[#E6E2D8] overflow-y-auto px-5 py-8 flex flex-col justify-between"
           >
-            <nav aria-label="Menu móvel" className="flex flex-col divide-y divide-[#DF6D27]/20">
+            <nav aria-label="Menu móvel" className="flex flex-col divide-y divide-[#E6E2D8]">
               {NAV_ITEMS.map((item, idx) => (
                 <motion.a
                   key={item.href}
@@ -196,7 +192,7 @@ export function Header() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.38, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="pt-8 mt-8 border-t border-[#DF6D27]/25 space-y-5"
+              className="pt-8 mt-8 border-t border-[#E6E2D8] space-y-5"
             >
               <p className="text-sm text-[#5C645F] leading-relaxed">
                 {SITE_CONFIG.modality} · {SITE_CONFIG.city}
@@ -207,17 +203,17 @@ export function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[52px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#B84A14] text-[#FFFFFF] text-base font-medium hover:bg-[#9F3D0D] transition-colors px-6"
+                  className="min-h-[52px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1E2A24] text-[#F7F5F0] text-base font-medium border border-[#F08C3A]/35 hover:bg-[#2A3A32] transition-colors px-6"
                 >
                   <span>Conversar pelo WhatsApp</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#FDE6D4]" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 text-[#F08C3A]" aria-hidden="true" />
                 </a>
                 <a
                   href={SITE_CONFIG.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#DF6D27]/45 bg-[#FFFFFF] text-[#1E2A24] text-sm font-medium hover:border-[#DF6D27] transition-colors px-6"
+                  className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#E6E2D8] bg-[#FFFFFF] text-[#1E2A24] text-sm font-medium hover:border-[#DF6D27] transition-colors px-6"
                 >
                   <span>Instagram {SITE_CONFIG.instagramHandle}</span>
                   <ArrowUpRight className="w-4 h-4 text-[#B54812]" aria-hidden="true" />

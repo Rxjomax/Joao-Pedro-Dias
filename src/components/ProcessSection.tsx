@@ -69,7 +69,7 @@ export function ProcessSection() {
           {/* Desktop Base Track + Scroll-Drawn Burnt Orange Progress Line */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-[22px] left-0 right-0 h-px bg-[#DF6D27]/25"
+            className="hidden lg:block absolute top-[22px] left-0 right-0 h-px bg-[#E6E2D8]"
           />
           {!prefersReducedMotion && (
             <motion.div
@@ -82,7 +82,7 @@ export function ProcessSection() {
           {/* Mobile Base Track + Scroll-Drawn Vertical Burnt Orange Progress Line */}
           <div
             aria-hidden="true"
-            className="lg:hidden absolute top-5 bottom-5 left-[21px] w-px bg-[#DF6D27]/25"
+            className="lg:hidden absolute top-5 bottom-5 left-[21px] w-px bg-[#E6E2D8]"
           />
           {!prefersReducedMotion && (
             <motion.div
@@ -105,7 +105,7 @@ export function ProcessSection() {
                     delay: index * 0.14,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="absolute left-0 top-0 w-11 h-11 rounded-full bg-[#F6E8DC] border-2 border-[#DF6D27] flex items-center justify-center font-serif text-lg font-medium text-[#B54812] tabular-nums shadow-[0_0_0_5px_#F7F5F0]"
+                  className="absolute left-0 top-0 w-11 h-11 rounded-full bg-[#F7F5F0] border border-[#DF6D27] flex items-center justify-center font-serif text-lg text-[#B54812] tabular-nums shadow-[0_0_0_5px_#F7F5F0]"
                 >
                   {step.number}
                 </motion.div>

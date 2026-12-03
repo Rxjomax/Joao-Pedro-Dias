@@ -72,11 +72,11 @@ export function HeroSection() {
                 whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                 transition={{ duration: 0.18 }}
-                className="group inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-full bg-[#B84A14] text-[#FFFFFF] text-[15px] font-medium hover:bg-[#9F3D0D] transition-colors duration-200 whitespace-nowrap shadow-[0_10px_26px_rgba(184,74,20,0.24)]"
+                className="group inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-full bg-[#1E2A24] text-[#F7F5F0] text-[15px] font-medium border border-[#F08C3A]/30 hover:bg-[#2A3A32] hover:border-[#F08C3A]/60 transition-colors duration-200 whitespace-nowrap shadow-[0_6px_20px_rgba(30,42,36,0.12)]"
               >
                 <span>Conversar pelo WhatsApp</span>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[#FDE6D4] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-4 h-4 text-[#F08C3A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </motion.a>
@@ -97,7 +97,7 @@ export function HeroSection() {
             {/* Quiet Unboxed Editorial Anchors */}
             <motion.div
               {...fadeUp(0.32)}
-              className="mt-10 sm:mt-14 pt-6 border-t border-[#DF6D27]/30 w-full max-w-[54ch] flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#5C645F]"
+              className="mt-10 sm:mt-14 pt-6 border-t border-[#E6E2D8] w-full max-w-[54ch] flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#5C645F]"
             >
               <span>{SITE_CONFIG.role}</span>
               <span aria-hidden="true" className="text-[#DF6D27]">
@@ -114,14 +114,14 @@ export function HeroSection() {
           {/* Right Organic Portrait Column with Subtle Scroll Parallax */}
           <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[380px] sm:max-w-[420px] lg:max-w-none">
-              {/* Architectural Offset Warm Apricot Arch drifting gently on scroll */}
+              {/* Architectural Offset Hairline drifting gently on scroll */}
               <motion.div
                 aria-hidden="true"
                 style={prefersReducedMotion ? undefined : { y: frameOutlineY }}
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.95, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -inset-2.5 sm:-inset-3 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 rounded-t-[11.5rem] sm:rounded-t-[14rem] rounded-b-[2rem] bg-[#F5E1D0]/75 border border-[#DF6D27]/60 pointer-events-none"
+                className="absolute -inset-2.5 sm:-inset-3 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 rounded-t-[11.5rem] sm:rounded-t-[14rem] rounded-b-[2rem] border border-[#DF6D27]/50 pointer-events-none"
               />
 
               <motion.div
@@ -136,7 +136,7 @@ export function HeroSection() {
                   alt="Retrato do psicólogo clínico João Pedro Dias com iluminação natural"
                   fallbackLabel={SITE_CONFIG.name}
                   loading="eager"
-                  className="aspect-[3/4] w-full rounded-t-[11rem] sm:rounded-t-[14rem] rounded-b-[1.75rem] border border-[#DF6D27]/30 shadow-[0_18px_48px_rgba(30,42,36,0.08)]"
+                  className="aspect-[3/4] w-full rounded-t-[11rem] sm:rounded-t-[14rem] rounded-b-[1.75rem] border border-[#E6E2D8] shadow-[0_18px_48px_rgba(30,42,36,0.08)]"
                   imgClassName="object-top"
                 />
               </motion.div>
